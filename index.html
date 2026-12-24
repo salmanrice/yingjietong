@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深圳市盈捷通电子有限公司 | 电子元器件代理经销 · BOM配单 · 紧缺物料采购</title>
+<meta name="description" content="深圳市盈捷通电子有限公司成立于2015年，专注 TI、ADI、Infineon、Microchip、ON、TOSHIBA、NXP、ST 等品牌电子元器件分销，提供 BOM 配单、紧缺物料采购、降本替代与呆滞库存处理服务。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Barlow:wght@500;600;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0a1a2f; --navy2:#0f2846; --navy3:#153b63;
+  --red:#df2418; --red-d:#b81b11;
+  --ink:#111820; --gray:#5c6a7a; --gray-l:#8b98a8;
+  --line:#e4eaf1; --bg:#f5f8fb; --white:#fff;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --num:"Barlow","Noto Sans SC",system-ui,sans-serif;
+  --shadow:0 8px 30px rgba(10,26,47,.07);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.mono{font-family:var(--num);letter-spacing:.02em}
+
+/* ---------- 顶栏 ---------- */
+.topbar{background:var(--navy);color:#a9bacd;font-size:12.5px;letter-spacing:.02em}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:20px}
+.topbar .tb-r{display:flex;gap:22px;align-items:center}
+.topbar a:hover{color:#fff}
+.topbar .hot{color:#ff6a5e}
+
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 6px 24px rgba(10,26,47,.09)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{display:flex;align-items:center;flex-shrink:0;transition:.22s}
+.logo:hover{opacity:.82}
+.brand-img{height:46px;width:auto;object-fit:contain}
+.menu{display:flex;gap:6px;align-items:center}
+.menu a{padding:9px 14px;font-size:14.5px;font-weight:500;color:#2b3744;border-radius:3px;transition:.2s}
+.menu a:hover{color:var(--red)}
+.menu a.active{color:var(--red);font-weight:700}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.nav-tel{text-align:right;line-height:1.2}
+.nav-tel small{display:block;font-size:10.5px;color:var(--gray-l);letter-spacing:.08em}
+.nav-tel b{font-family:var(--num);font-size:16.5px;color:var(--navy);letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;font-size:14.5px;font-weight:700;border-radius:3px;cursor:pointer;border:1px solid transparent;transition:.22s;white-space:nowrap;font-family:var(--sans)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-d);transform:translateY(-1px);box-shadow:0 8px 18px rgba(223,36,24,.28)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--navy);border-color:#fff}
+.btn-line{border-color:var(--line);color:var(--navy);background:#fff}
+.btn-line:hover{border-color:var(--navy);background:var(--navy);color:#fff}
+.btn-sm{padding:8px 16px;font-size:13px}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:3px;background:#fff;cursor:pointer;font-size:18px;color:var(--navy)}
+.m-menu{display:none;border-top:1px solid var(--line);background:#fff;padding:8px 0 16px}
+.m-menu a{display:block;padding:12px 4vw;font-size:15px;border-bottom:1px solid #f2f5f9}
+
+/* ---------- 视图 ---------- */
+.view{display:none}
+.view.on{display:block;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--navy);overflow:hidden;color:#fff}
+.hero .bg{position:absolute;inset:0;background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SMyqbO4GkoPzikxstTfcLmLhnRf") center/cover no-repeat;opacity:.85}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,22,40,.97) 0%,rgba(8,22,40,.9) 42%,rgba(8,22,40,.45) 72%,rgba(8,22,40,.25) 100%)}
+.hero .grid-l{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 30% 40%,#000 0%,transparent 78%)}
+.hero .wrap{position:relative;z-index:2;padding:96px 0 84px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.18em;color:#ff8f85;margin-bottom:22px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--red)}
+.hero h1{font-size:clamp(32px,4.2vw,54px);font-weight:900;line-height:1.24;letter-spacing:.01em;max-width:15em}
+.hero h1 em{font-style:normal;color:#ff6a5e}
+.hero p.lead{margin-top:22px;font-size:clamp(14.5px,1.35vw,17px);color:#c2d1e1;max-width:41em;line-height:1.9}
+.hero .acts{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero .ticks{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap;font-size:13px;color:#9fb2c7}
+.hero .ticks span{display:flex;align-items:center;gap:7px}
+.hero .ticks i{width:15px;height:15px;border-radius:50%;background:rgba(223,36,24,.18);color:#ff6a5e;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:700}
+
+/* 品牌滚动 */
+.brands{border-top:1px solid rgba(255,255,255,.1);background:rgba(6,18,34,.72);position:relative;z-index:2}
+.brands .wrap{display:flex;align-items:center;gap:26px;padding:16px 0;overflow:hidden}
+.brands .lb{font-size:11.5px;letter-spacing:.16em;color:#7d92a9;white-space:nowrap;font-weight:700;border-right:1px solid rgba(255,255,255,.12);padding-right:26px}
+.marquee{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:scroll 34s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee b{font-family:var(--num);font-size:15px;font-weight:600;color:#cfe0f2;letter-spacing:.04em;white-space:nowrap;opacity:.9}
+
+/* ---------- 通用区块 ---------- */
+.sec{padding:88px 0}
+.sec.alt{background:var(--bg)}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 52px}
+.sec-head .k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--red);margin-bottom:14px;font-family:var(--num)}
+.sec-head h2{font-size:clamp(24px,2.7vw,36px);font-weight:900;line-height:1.35;letter-spacing:.01em;color:var(--navy)}
+.sec-head p{margin-top:14px;color:var(--gray);font-size:15px;line-height:1.85}
+.sec-head.left{text-align:left;margin-left:0}
+
+/* 服务卡 */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:4px;padding:32px 26px;position:relative;overflow:hidden;transition:.28s}
+.svc::after{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:.35s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(10,26,47,.1);border-color:transparent}
+.svc:hover::after{transform:scaleX(1)}
+.svc .ico{width:48px;height:48px;border-radius:4px;background:#0f2846;color:#fff;display:grid;place-items:center;margin-bottom:20px}
+.svc .ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.svc p{font-size:13.5px;color:var(--gray);line-height:1.85;min-height:74px}
+.svc .more{margin-top:16px;font-size:13px;font-weight:700;color:var(--red);display:inline-flex;gap:6px;align-items:center}
+
+/* 实力 */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.split .pic{position:relative}
+.split .pic img{border-radius:4px;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.split .pic .badge{position:absolute;right:-1px;bottom:-1px;background:var(--red);color:#fff;padding:20px 26px;border-radius:4px 0 0 0}
+.split .pic .badge b{display:block;font-family:var(--num);font-size:30px;line-height:1;font-weight:700}
+.split .pic .badge span{font-size:11.5px;letter-spacing:.14em;opacity:.9}
+.split h2{font-size:clamp(23px,2.4vw,33px);font-weight:900;line-height:1.4;color:var(--navy);margin-bottom:18px}
+.split p{color:var(--gray);font-size:14.5px;line-height:1.95;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.stats div{padding:22px 0 0;border-right:1px solid var(--line);padding-right:14px}
+.stats div:last-child{border:none}
+.stats b{display:block;font-family:var(--num);font-size:clamp(24px,2.4vw,32px);font-weight:700;color:var(--navy);line-height:1.1}
+.stats b i{font-style:normal;color:var(--red);font-size:.62em}
+.stats span{font-size:12.5px;color:var(--gray);display:block;margin-top:6px}
+
+/* 数据承诺条 */
+.promise{background:var(--navy);color:#fff;padding:52px 0}
+.promise .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+.promise .it b{display:block;font-family:var(--num);font-size:34px;font-weight:700;color:#fff;line-height:1.1}
+.promise .it b i{color:#ff6a5e;font-style:normal;font-size:.6em}
+.promise .it h4{font-size:14.5px;font-weight:700;margin:10px 0 6px;color:#fff}
+.promise .it p{font-size:12.5px;color:#93a7bd;line-height:1.7}
+
+/* 物料卡 */
+.goods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.good{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;transition:.25s;display:flex;flex-direction:column}
+.good:hover{border-color:#c9d6e4;box-shadow:0 14px 30px rgba(10,26,47,.09);transform:translateY(-4px)}
+.good .ph{background:linear-gradient(160deg,#eef3f9,#dfe8f2);height:112px;display:grid;place-items:center;position:relative}
+.good .ph svg{width:56px;height:56px}
+.good .tag{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:2px;letter-spacing:.04em}
+.good .tag.order{background:#5b7086}
+.good .bd{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+.good .pn{font-family:var(--num);font-size:15px;font-weight:700;color:var(--navy);letter-spacing:.01em}
+.good .ds{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.6;flex:1}
+.good .ft{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.good .ft small{font-size:11.5px;color:var(--gray-l);font-family:var(--num);letter-spacing:.04em}
+.good .ft a{font-size:12.5px;font-weight:700;color:var(--red)}
+
+/* 检测条 */
+.qc{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.qc-list{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.qc-list div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.qc-list b{display:block;font-size:13.5px;color:var(--navy);margin-bottom:4px}
+.qc-list span{font-size:12.5px;color:var(--gray);line-height:1.6}
+
+/* 联系 CTA */
+.cta-band{background:linear-gradient(120deg,var(--navy) 0%,var(--navy3) 100%);color:#fff;padding:64px 0;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border:1px solid rgba(255,255,255,.12);border-radius:50%}
+.cta-band::after{content:"";position:absolute;right:40px;bottom:-180px;width:320px;height:320px;border:1px solid rgba(255,255,255,.08);border-radius:50%}
+.cta-band .wrap{display:flex;justify-content:space-between;align-items:center;gap:40px;position:relative;z-index:2;flex-wrap:wrap}
+.cta-band h2{font-size:clamp(22px,2.5vw,32px);font-weight:900;line-height:1.4}
+.cta-band p{color:#a8bccf;font-size:14px;margin-top:10px}
+.cta-band .acts{display:flex;gap:14px;flex-wrap:wrap}
+
+/* 页内横幅 */
+.page-hero{background:var(--navy);color:#fff;padding:58px 0 52px;position:relative;overflow:hidden}
+.page-hero .bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;opacity:.7}
+.page-hero .wrap{position:relative;z-index:2}
+.crumb{font-size:12.5px;color:#8ba1b8;margin-bottom:14px}
+.crumb b{color:#fff;font-weight:500}
+.page-hero h1{font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:.01em}
+.page-hero p{margin-top:14px;color:#b3c5d8;font-size:14.5px;max-width:52em;line-height:1.9}
+
+/* 产品中心 */
+.tools{background:#fff;border:1px solid var(--line);border-radius:4px;padding:18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.tools input[type=search]{flex:1;min-width:220px;border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-size:14px;font-family:var(--sans);outline:none}
+.tools input[type=search]:focus{border-color:var(--navy3);box-shadow:0 0 0 3px rgba(21,59,99,.08)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 15px;font-size:13px;color:#3a4757;cursor:pointer;transition:.2s;font-family:var(--sans)}
+.chip:hover{border-color:#b6c6d8}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tbl-wrap{border:1px solid var(--line);border-radius:4px;overflow:auto;background:#fff}
+table.pd{width:100%;border-collapse:collapse;min-width:840px}
+table.pd th{background:#f2f6fa;text-align:left;font-size:12.5px;font-weight:700;color:#43536a;padding:13px 16px;letter-spacing:.04em;border-bottom:1px solid var(--line);white-space:nowrap}
+table.pd td{padding:14px 16px;border-bottom:1px solid #eef2f7;font-size:13.5px;color:#33404f}
+table.pd tr:last-child td{border-bottom:none}
+table.pd tbody tr:hover{background:#fafcff}
+table.pd td.pn{font-family:var(--num);font-weight:700;color:var(--navy);letter-spacing:.01em;font-size:14px}
+.st{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:2px;letter-spacing:.02em}
+.st.s1{background:#e8f6ee;color:#128a4b}
+.st.s2{background:#fff4e5;color:#a5600c}
+.st.s3{background:#eef1f5;color:#5b6b7d}
+.tbl-note{font-size:12.5px;color:var(--gray-l);margin-top:14px;line-height:1.7}
+.empty{padding:50px 20px;text-align:center;color:var(--gray);font-size:14px}
+
+/* 服务详情 */
+.svc-row{display:grid;grid-template-columns:80px 1fr;gap:30px;padding:38px 0;border-bottom:1px solid var(--line)}
+.svc-row:last-child{border-bottom:none}
+.svc-row .no{font-family:var(--num);font-size:40px;font-weight:700;color:#dbe4ee;line-height:1}
+.svc-row h3{font-size:21px;font-weight:900;color:var(--navy);margin-bottom:12px}
+.svc-row p{color:var(--gray);font-size:14.5px;line-height:1.95;max-width:70em}
+.svc-row ul{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;list-style:none}
+.svc-row li{font-size:13.5px;color:#3c4a5a;display:flex;gap:9px;align-items:flex-start}
+.svc-row li::before{content:"";width:6px;height:6px;background:var(--red);border-radius:50%;margin-top:9px;flex-shrink:0}
+
+/* 时间线 */
+.tl{position:relative;padding-left:26px;border-left:2px solid var(--line);margin-top:8px}
+.tl .it{position:relative;padding-bottom:32px}
+.tl .it:last-child{padding-bottom:0}
+.tl .it::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--red)}
+.tl b{font-family:var(--num);font-size:15px;color:var(--red);letter-spacing:.04em}
+.tl h4{font-size:15.5px;font-weight:800;color:var(--navy);margin:4px 0 6px}
+.tl p{font-size:13.5px;color:var(--gray);line-height:1.8}
+
+/* 联系 */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px}
+.info-list{display:grid;gap:18px;margin-top:8px}
+.info{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:4px;padding:20px 22px;background:#fff}
+.info .ic{width:40px;height:40px;border-radius:3px;background:#f1f5fa;display:grid;place-items:center;flex-shrink:0}
+.info .ic svg{width:19px;height:19px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.info small{display:block;font-size:11.5px;color:var(--gray-l);letter-spacing:.1em;margin-bottom:3px}
+.info b{font-size:15px;color:var(--navy);font-weight:700;line-height:1.55;display:block}
+.info b.n{font-family:var(--num);font-size:17px;letter-spacing:.02em}
+form.inq{background:#fff;border:1px solid var(--line);border-radius:4px;padding:30px}
+form.inq h3{font-size:19px;font-weight:900;color:var(--navy);margin-bottom:6px}
+form.inq .hint{font-size:12.5px;color:var(--gray);margin-bottom:20px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.full{grid-column:1/-1}
+.fld label{font-size:12.5px;color:#43536a;font-weight:500}
+.fld input,.fld select,.fld textarea{border:1px solid var(--line);border-radius:3px;padding:11px 13px;font-size:13.5px;font-family:var(--sans);color:var(--ink);outline:none;background:#fcfdfe;transition:.2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--navy3);background:#fff;box-shadow:0 0 0 3px rgba(21,59,99,.07)}
+.fld textarea{resize:vertical;min-height:96px}
+form.inq .btn{margin-top:18px;width:100%}
+.form-msg{display:none;margin-top:14px;font-size:13px;color:#128a4b;background:#e8f6ee;border-radius:3px;padding:12px 14px;line-height:1.7}
+.form-msg.on{display:block}
+
+/* 页脚 */
+footer{background:#081422;color:#8fa3b8;padding:64px 0 0;font-size:13.5px}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:44px;padding-bottom:46px;border-bottom:1px solid rgba(255,255,255,.09)}
+.f-top h5{font-size:12.5px;letter-spacing:.16em;color:#fff;font-weight:700;margin-bottom:18px}
+.f-top a,.f-top p{display:block;color:#8fa3b8;line-height:2.1;font-size:13px}
+.f-top a:hover{color:#fff}
+.f-logo{display:flex;align-items:center;margin-bottom:18px}
+.f-logo img{height:40px;width:auto;object-fit:contain;opacity:.96}
+.f-bot{display:flex;justify-content:space-between;gap:20px;padding:20px 0 28px;font-size:12.5px;color:#6f8599;flex-wrap:wrap}
+
+@media (max-width:1080px){
+  .svc-grid,.goods{grid-template-columns:repeat(2,1fr)}
+  .promise .wrap{grid-template-columns:repeat(2,1fr);gap:28px}
+  .split,.qc,.contact-grid{grid-template-columns:1fr;gap:36px}
+  .f-top{grid-template-columns:1fr 1fr}
+  .menu,.nav-tel{display:none}
+  .burger{display:block}
+  .brand-img{height:38px}
+  .nav{height:66px}
+}
+@media (max-width:640px){
+  .sec{padding:60px 0}
+  .svc-grid,.goods{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:18px}
+  .stats div{border-right:none;padding-right:0}
+  .qc-list,.svc-row ul{grid-template-columns:1fr}
+  .svc-row{grid-template-columns:1fr;gap:12px}
+  .svc-row .no{font-size:26px}
+  .fgrid{grid-template-columns:1fr}
+  .f-top{grid-template-columns:1fr}
+  .topbar .tb-r a:not(.hot){display:none}
+  .hero .wrap{padding:64px 0 56px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 顶栏 ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <div>电子元器件代理经销 · BOM配单 · 紧缺物料采购</div>
+    <div class="tb-r">
+      <span>服务时间：周一至周六 09:00-18:30</span>
+      <a class="hot" href="tel:075588538348">0755-8853 8348</a>
+    </div>
+  </div>
+</div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#home" aria-label="深圳市盈捷通电子有限公司">
+      <img class="brand-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NQSobfNCOojk1Gx7wzHc4MhdnSg" alt="盈捷通 YINGJIETONG ELECTRONICS">
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#home" class="active">首页</a>
+      <a href="#products">产品中心</a>
+      <a href="#services">服务方案</a>
+      <a href="#about">关于我们</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="nav-tel"><small>询价热线</small><b>0755-8853 8348</b></div>
+      <a class="btn btn-red btn-sm" href="#contact">上传BOM询价</a>
+      <button class="burger" id="burger" aria-label="菜单">☰</button>
+    </div>
+  </div>
+  <div class="m-menu" id="mmenu">
+    <a href="#home">首页</a>
+    <a href="#products">产品中心</a>
+    <a href="#services">服务方案</a>
+    <a href="#about">关于我们</a>
+    <a href="#contact">联系我们</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= 视图：首页 ================= -->
+<section class="view on" id="view-home">
+
+  <div class="hero">
+    <div class="bg"></div><div class="veil"></div><div class="grid-l"></div>
+    <div class="wrap">
+      <div class="eyebrow">SINCE 2015 · SHENZHEN</div>
+      <h1>全球渠道，<em>原装现货</em><br>当天报价，稳定交付</h1>
+      <p class="lead">盈捷通团队提供研发选型、BOM 配单、紧缺物料锁定、成本优化与来料检测服务。把供应链交给我们，让您专注产品研发与市场交付。</p>
+      <div class="acts">
+        <a class="btn btn-red" href="#contact">上传BOM，当天报价</a>
+        <a class="btn btn-ghost" href="#products">浏览产品中心</a>
+      </div>
+      <div class="ticks">
+        <span><i>✓</i> 只做原装正品</span>
+        <span><i>✓</i> 深圳现货库存</span>
+        <span><i>✓</i> 小批量样品支持</span>
+        <span><i>✓</i> 增值税专用发票</span>
+      </div>
+    </div>
+    <div class="brands">
+      <div class="wrap">
+        <div class="lb">代理经销品牌</div>
+        <div class="marquee">
+          <div class="track">
+            <b>TI 德州仪器</b><b>ADI 亚德诺</b><b>Infineon 英飞凌</b><b>Microchip 微芯</b><b>ON 安森美</b><b>TOSHIBA 东芝</b><b>NXP 恩智浦</b><b>ST 意法</b><b>Renesas 瑞萨</b><b>VISHAY 威世</b><b>PHILIPS 飞利浦</b><b>IDT</b>
+            <b>TI 德州仪器</b><b>ADI 亚德诺</b><b>Infineon 英飞凌</b><b>Microchip 微芯</b><b>ON 安森美</b><b>TOSHIBA 东芝</b><b>NXP 恩智浦</b><b>ST 意法</b><b>Renesas 瑞萨</b><b>VISHAY 威世</b><b>PHILIPS 飞利浦</b><b>IDT</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 服务 -->
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k">OUR SERVICES</div>
+        <h2>不只是一个供应商，是您的专职配角</h2>
+        <p>从一颗难找的料，到一整张 BOM 的成本结构，盈捷通按项目视角帮您把供应链跑通。</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="19" cy="19" r="2.4"/></svg></div>
+          <h3>BOM 配单服务</h3>
+          <p>上传 BOM 表格，一次配齐全部料号，同步给出替代料与成本对比，减少多头询价的人力消耗。</p>
+          <a class="more" href="#services">了解详情 →</a>
+        </div>
+        <div class="svc">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 9-12h-6.5z"/></svg></div>
+          <h3>紧缺物料采购</h3>
+          <p>原厂、授权代理、全球现货三方同时询，第一时间锁货、锁价，缓解停线与赶单压力。</p>
+          <a class="more" href="#services">了解详情 →</a>
+        </div>
+        <div class="svc">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+          <h3>降本替代方案</h3>
+          <p>同规格 pin-to-pin 替代、国产平替验证与批量议价，帮您在不打乱既有供应链的前提下压成本。</p>
+          <a class="more" href="#services">了解详情 →</a>
+        </div>
+        <div class="svc">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3z"/><path d="M7 12h4M15 10v4"/></svg></div>
+          <h3>呆滞库存处理</h3>
+          <p>过剩库存回收、寄售与置换，把压在仓库里的资金重新变成现金流和可用物料。</p>
+          <a class="more" href="#services">了解详情 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 实力 -->
+  <div class="sec alt">
+    <div class="wrap split">
+      <div class="pic">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S1nibOTHqoHLz2x4BPNcbibdnab" alt="盈捷通电子元器件仓储与编带料盘">
+        <div class="badge"><b>2015</b><span>成立至今</span></div>
+      </div>
+      <div>
+        <h2>十一年只做一件事：<br>把正品元器件稳定供到产线上</h2>
+        <p>深圳市盈捷通电子有限公司成立于 2015 年，总部位于深圳宝安，专业分销世界各大 IC 品牌产品。公司拥有经验丰富的销售队伍、完善的物流配套体系与技术支持能力，长期服务 OEM 工厂、方案公司与中小电子企业。</p>
+        <p>主营 TI、ADI、Infineon、Microchip、ON、TOSHIBA、NXP、ST、Renesas、VISHAY、PHILIPS、IDT 等品牌，在网络通讯、楼宇安防、汽车音响、工业控制、电源管理等应用领域积累了稳定的原厂与代理渠道资源。</p>
+        <div class="stats">
+          <div><b>11<i>年</i></b><span>行业积累</span></div>
+          <div><b>30<i>+</i></b><span>合作品牌线</span></div>
+          <div><b>7×24</b><span>紧急响应</span></div>
+          <div><b>100<i>%</i></b><span>原装承诺</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 承诺 -->
+  <div class="promise">
+    <div class="wrap">
+      <div class="it"><b>100<i>%</i></b><h4>只做原装正品</h4><p>原厂或授权渠道出货，支持批次追溯与来料检测报告</p></div>
+      <div class="it"><b>7×24</b><h4>紧急物料响应</h4><p>停线、赶单、缺料，随时联系，专人跟进到交付</p></div>
+      <div class="it"><b>2<i>h</i></b><h4>工作日快速报价</h4><p>常规型号 2 小时内回价，紧缺料当天给方案</p></div>
+      <div class="it"><b>13<i>%</i></b><h4>正规专票结算</h4><p>一般纳税人，可开增值税专用发票，账期可谈</p></div>
+    </div>
+  </div>
+
+  <!-- 推荐物料 -->
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k">HOT PARTS</div>
+        <h2>常备现货型号</h2>
+        <p>库存实时变动，价格随行就市，具体数量与单价请联系业务确认。</p>
+      </div>
+      <div class="goods" id="home-goods"></div>
+      <div style="text-align:center;margin-top:36px"><a class="btn btn-line" href="#products">查看全部型号 →</a></div>
+    </div>
+  </div>
+
+  <!-- 品质 -->
+  <div class="sec alt">
+    <div class="wrap qc">
+      <div>
+        <div class="sec-head left" style="margin-bottom:0">
+          <div class="k">QUALITY CONTROL</div>
+          <h2>每批货都过一遍检测再出门</h2>
+          <p>自购精密检测设备，配合严格的来料检验流程，关键物料可选第三方检测机构出具报告，把假货、翻新、混批挡在您产线之外。</p>
+        </div>
+        <div class="qc-list">
+          <div><b>外观与丝印核对</b><span>封装、打字、批次号比对原厂标样</span></div>
+          <div><b>X-Ray 内部结构</b><span>引线框架、焊点与晶圆尺寸检查</span></div>
+          <div><b>电性能抽测</b><span>关键参数上机验证，出测试记录</span></div>
+          <div><b>开盖与成分分析</b><span>争议物料送第三方实验室</span></div>
+        </div>
+      </div>
+      <div class="pic"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S1nibOTHqoHLz2x4BPNcbibdnab" alt="来料检验与仓储管理" style="border-radius:4px;width:100%;aspect-ratio:16/10;object-fit:cover"></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>有一张 BOM 在等报价？</h2>
+        <p>把清单发过来，我们按型号、品牌、数量逐项回复，缺料同步给替代方案。</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-red" href="#contact">提交询价</a>
+        <a class="btn btn-ghost" href="tel:17688538348">直接电话 / 微信</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 视图：产品中心 ================= -->
+<section class="view" id="view-products">
+  <div class="page-hero">
+    <div class="bg"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#home">首页</a> / <b>产品中心</b></div>
+      <h1>产品中心</h1>
+      <p>覆盖放大器、电源管理、MCU、接口隔离、分立器件、光耦、存储、音频与无线模组。下表为常备与常做型号，未列出的料号同样可以询价。</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="wrap">
+      <div class="tools">
+        <input type="search" id="q" placeholder="输入型号 / 品牌 / 描述，例如 LM358、光耦、降压">
+        <div class="chips" id="cats"></div>
+        <div class="chips" id="brands"></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="pd">
+          <thead>
+            <tr><th style="width:22%">型号</th><th style="width:14%">品牌</th><th>描述</th><th style="width:13%">封装</th><th style="width:10%">库存</th><th style="width:9%">操作</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="tbl-note">※ 页面展示为常规供应型号，库存与价格实时变动，请以业务确认为准；BOM 中未列出的型号可直接提交询价。</p>
+      <div style="text-align:center;margin-top:34px"><a class="btn btn-red" href="#contact">整张 BOM 交给我们报价</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 视图：服务方案 ================= -->
+<section class="view" id="view-services">
+  <div class="page-hero">
+    <div class="bg"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#home">首页</a> / <b>服务方案</b></div>
+      <h1>服务方案</h1>
+      <p>买料只是其中一环。以下五项服务，构成盈捷通替客户管理供应链的完整动作。</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="wrap">
+      <div class="svc-row">
+        <div class="no">01</div>
+        <div>
+          <h3>BOM 配单服务</h3>
+          <p>把整张 BOM 交给一个人对接，比自己拆给七八家供应商省事得多。我们按行项目核对型号、品牌、封装与用量，一次性给出完整报价与替代料建议，缺料提前预警，避免生产到一半才发现料没齐。</p>
+          <ul>
+            <li>一次配齐，减少沟通与对账成本</li>
+            <li>替代料建议与参数对比表</li>
+            <li>长交期物料提前锁定排产</li>
+            <li>小批量样品与试产支持</li>
+          </ul>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="no">02</div>
+        <div>
+          <h3>紧缺物料采购</h3>
+          <p>原厂、授权代理、全球现货商三线同时询价，帮您在最短时间内锁定可用货源。对停线风险高的料，我们同步准备替代方案与分批交付计划，先让产线转起来。</p>
+          <ul>
+            <li>全球渠道并行询价，锁货锁价</li>
+            <li>停产物料（EOL）替代路径规划</li>
+            <li>紧急订单当天响应、优先排货</li>
+            <li>货权与批次信息透明可查</li>
+          </ul>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="no">03</div>
+        <div>
+          <h3>降本替代方案</h3>
+          <p>成本压力不是靠压价解决的。我们从料号结构出发，找同规格 pin-to-pin 替代、国产平替与大批量议价空间，先小批验证再批量切换，控制替换风险。</p>
+          <ul>
+            <li>同参数替代型号比对清单</li>
+            <li>国产平替打样与验证支持</li>
+            <li>年度用量议价与阶梯价格</li>
+            <li>切换风险与兼容性提示</li>
+          </ul>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="no">04</div>
+        <div>
+          <h3>呆滞库存处理</h3>
+          <p>仓库里躺着的过剩料，本质是被冻结的现金。我们按型号行情评估回收价值，通过回收、寄售、置换等方式帮您盘活，减少报废损失。</p>
+          <ul>
+            <li>呆滞清单免费评估与报价</li>
+            <li>整批回收或寄售代卖</li>
+            <li>以料换料，抵扣新订单</li>
+            <li>原包装、批次完整的优先</li>
+          </ul>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="no">05</div>
+        <div>
+          <h3>来料检测与品质保障</h3>
+          <p>所有出货批次均做外观、丝印、封装与批次核对；关键物料可加做 X-Ray、电性能抽测，或送第三方实验室开盖分析并出具报告，让每一颗料都对得上来源。</p>
+          <ul>
+            <li>外观 / 丝印 / 批次一致性核对</li>
+            <li>X-Ray 与电性能抽测</li>
+            <li>第三方检测报告可指定机构</li>
+            <li>质量问题按约定退换</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-band">
+    <div class="wrap">
+      <div><h2>说说您现在卡在哪一环</h2><p>缺料、超预算、库存压资金，或者只是想找一家更省心的供应商。</p></div>
+      <div class="acts"><a class="btn btn-red" href="#contact">联系我们</a><a class="btn btn-ghost" href="#products">看产品中心</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 视图：关于我们 ================= -->
+<section class="view" id="view-about">
+  <div class="page-hero">
+    <div class="bg"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#home">首页</a> / <b>关于我们</b></div>
+      <h1>关于盈捷通</h1>
+      <p>深圳市盈捷通电子有限公司 · Shenzhen Yingjietong Electronics Co., Ltd.</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="wrap split">
+      <div>
+        <h2>专业分销世界各大 IC 品牌，<br>做工厂背后的配货台</h2>
+        <p>深圳市盈捷通电子有限公司成立于 2015 年 8 月，总部位于深圳市宝安区，是一家专业分销世界各大 IC 品牌产品的电子元器件服务商。公司拥有经验丰富的销售队伍、完善的物流配套体系及专业的技术支持，为工厂统一采购元件提供配套服务，帮助客户提高供应链管理效率、节约成本、增强经济效益。</p>
+        <p>公司长期分销 PHILIPS、ADI、IDT、Infineon、MICROCHIP、TOSHIBA、TI、ON 等品牌产品，凭借稳定的资金实力与常规型号库存，以及成熟的营销管理系统，服务各大小企业与 OEM 工厂，并建立了良好稳固的供应合作关系，在网络通讯类、楼宇安防类、汽车音响类等领域得到广泛应用。</p>
+        <p>我们秉承“共赢创造可能，品质·服务·团队·激情·诚恳”的经营理念，服务广大客户，实现互利共赢。</p>
+        <div class="stats">
+          <div><b>2015<i>年</i></b><span>公司成立</span></div>
+          <div><b>500<i>万</i></b><span>注册资本</span></div>
+          <div><b>深圳<i>·</i></b><span>宝安西乡</span></div>
+          <div><b>一般<i>纳税人</i></b><span>可开专票</span></div>
+        </div>
+      </div>
+      <div class="pic">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S1nibOTHqoHLz2x4BPNcbibdnab" alt="盈捷通仓库与物料管理">
+        <div class="badge"><b>11</b><span>YEARS</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec alt">
+    <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:56px" id="about-2col">
+      <div>
+        <div class="sec-head left" style="margin-bottom:26px"><div class="k">MILESTONES</div><h2>发展历程</h2></div>
+        <div class="tl">
+          <div class="it"><b>2015</b><h4>公司成立</h4><p>于深圳成立，以电子产品与 LED 配件分销起步，服务本地中小电子企业。</p></div>
+          <div class="it"><b>2017</b><h4>切入 IC 分销主业</h4><p>建立 TI、ADI、Infineon、Microchip 等品牌线渠道，转向主动器件配套服务。</p></div>
+          <div class="it"><b>2020</b><h4>BOM 配单体系成型</h4><p>形成从询价、配单、替代料到交付的标准化流程，服务 OEM 工厂客户。</p></div>
+          <div class="it"><b>2023</b><h4>扩充现货与检测能力</h4><p>增加常规型号备货，引入外观、丝印与电性能检验环节。</p></div>
+          <div class="it"><b>2026</b><h4>增资至 500 万</h4><p>注册资本增至 500 万元，进一步支撑备货规模与客户账期需求。</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head left" style="margin-bottom:26px"><div class="k">WHY US</div><h2>为什么选择我们</h2></div>
+        <div class="qc-list" style="grid-template-columns:1fr;gap:14px;margin-top:0">
+          <div><b>渠道真实，来源可追</b><span>原厂与授权代理为主渠道，批次可追溯，拒绝翻新与散新。</span></div>
+          <div><b>响应快，不让你等</b><span>常规型号 2 小时内报价，紧急缺料当天给方案，专人跟进到到货。</span></div>
+          <div><b>小单也接，样品先行</b><span>研发打样、小批量试产同样支持，帮您把选型风险降到最低。</span></div>
+          <div><b>合规开票，账期可谈</b><span>一般纳税人企业，提供增值税专用发票，长期客户可协商账期。</span></div>
+          <div><b>一个窗口对全部料号</b><span>整张 BOM 一个人对接，减少多头沟通与对账扯皮。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 视图：联系我们 ================= -->
+<section class="view" id="view-contact">
+  <div class="page-hero">
+    <div class="bg"></div>
+    <div class="wrap">
+      <div class="crumb"><a href="#home">首页</a> / <b>联系我们</b></div>
+      <h1>联系我们</h1>
+      <p>发型号、发 BOM、发图片都可以，说清楚用途和用量，我们给到能直接用的报价与替代建议。</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="info-list">
+          <div class="info">
+            <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+            <div><small>公司地址</small><b>深圳市宝安区西乡街道固兴社区<br>福荣路268号宏发工业区D栋2层</b></div>
+          </div>
+          <div class="info">
+            <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></div>
+            <div><small>询价电话</small><b class="n">0755-8853 8348</b><b class="n" style="font-size:14px;color:var(--gray)">手机 / 微信：176 8853 8348</b></div>
+          </div>
+          <div class="info">
+            <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></div>
+            <div><small>邮箱</small><b class="n" style="font-size:15px">13537532353@163.com</b></div>
+          </div>
+          <div class="info">
+            <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></div>
+            <div><small>服务时间</small><b>周一至周六 09:00 - 18:30<br><span style="font-size:13px;color:var(--gray);font-weight:400">紧急物料不受时间限制，可直接致电</span></b></div>
+          </div>
+        </div>
+      </div>
+      <form class="inq" id="inq">
+        <h3>在线询价</h3>
+        <p class="hint">填写后点击提交，将自动生成询价邮件；也可直接把 BOM 表格发到上面的邮箱或微信。</p>
+        <div class="fgrid">
+          <div class="fld"><label>称呼 *</label><input required name="name" placeholder="您的姓名"></div>
+          <div class="fld"><label>公司名称</label><input name="company" placeholder="所在公司"></div>
+          <div class="fld"><label>联系电话 *</label><input required name="tel" placeholder="手机或座机"></div>
+          <div class="fld"><label>询价类型</label>
+            <select name="type">
+              <option>BOM 整体配单</option><option>紧缺物料采购</option><option>降本替代</option><option>呆滞库存处理</option><option>样品 / 小批量</option>
+            </select>
+          </div>
+          <div class="fld full"><label>型号与数量 *</label><textarea required name="parts" placeholder="例：LM358DR × 5000pcs，IRLML2502TRPBF × 2000pcs；或写“见附件BOM”，我们再邮件跟进"></textarea></div>
+          <div class="fld full"><label>备注</label><input name="note" placeholder="交期要求、目标价格、是否接受替代料等"></div>
+        </div>
+        <button class="btn btn-red" type="submit">提交询价</button>
+        <div class="form-msg" id="fmsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <div class="f-logo"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E5RLbK1IpoP8rYxISnlc818DnEe" alt="盈捷通 YINGJIETONG ELECTRONICS"></div>
+        <p>深圳市盈捷通电子有限公司<br>专业分销世界各大 IC 品牌产品，提供 BOM 配单、紧缺物料采购、降本替代与呆滞库存处理服务。</p>
+      </div>
+      <div>
+        <h5>快速导航</h5>
+        <a href="#home">首页</a><a href="#products">产品中心</a><a href="#services">服务方案</a><a href="#about">关于我们</a><a href="#contact">联系我们</a>
+      </div>
+      <div>
+        <h5>主营品牌</h5>
+        <a href="#products">TI 德州仪器 / ADI 亚德诺</a><a href="#products">Infineon 英飞凌</a><a href="#products">Microchip 微芯 / ON 安森美</a><a href="#products">TOSHIBA / NXP / ST</a><a href="#products">Renesas / VISHAY / PHILIPS / IDT</a>
+      </div>
+      <div>
+        <h5>联系方式</h5>
+        <p>电话：0755-8853 8348</p>
+        <p>手机 / 微信：176 8853 8348</p>
+        <p>邮箱：13537532353@163.com</p>
+        <p>地址：深圳市宝安区西乡街道固兴社区福荣路268号宏发工业区D栋2层</p>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2015-2026 深圳市盈捷通电子有限公司 版权所有</span>
+      <span>电子元器件分销 · BOM配单 · 紧缺物料采购</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== 数据：常备与常做型号 ===== */
+const PARTS = [
+  {pn:"LM358DR",b:"TI",d:"双运放 通用型",pk:"SOIC-8",cat:"放大器",st:"现货"},
+  {pn:"NE555DR",b:"TI",d:"定时器 IC",pk:"SOIC-8",cat:"放大器",st:"现货"},
+  {pn:"TPS5430DDA",b:"TI",d:"3A 降压 DC-DC",pk:"SOIC-8-EP",cat:"电源管理",st:"现货"},
+  {pn:"TL431AIDBZR",b:"TI",d:"可调精密基准源",pk:"SOT-23-3",cat:"电源管理",st:"现货"},
+  {pn:"UC3843AN",b:"TI",d:"电流型 PWM 控制器",pk:"DIP-8",cat:"电源管理",st:"订货"},
+  {pn:"LM2596S-ADJ",b:"TI",d:"3A 降压稳压",pk:"TO-263",cat:"电源管理",st:"现货"},
+  {pn:"ADS1115IDGSR",b:"TI",d:"16 位 ADC 四通道",pk:"VSSOP-10",cat:"接口隔离",st:"订货"},
+  {pn:"ADUM1201ARZ",b:"ADI",d:"双通道数字隔离器",pk:"SOIC-8",cat:"接口隔离",st:"现货"},
+  {pn:"AD623ARZ",b:"ADI",d:"仪表放大器",pk:"SOIC-8",cat:"放大器",st:"现货"},
+  {pn:"ADXL345BCCZ",b:"ADI",d:"三轴数字加速度计",pk:"LGA-14",cat:"传感",st:"订货"},
+  {pn:"IRF540NPBF",b:"Infineon",d:"100V 33A N-MOSFET",pk:"TO-220",cat:"分立器件",st:"现货"},
+  {pn:"IRLML2502TRPBF",b:"Infineon",d:"20V N-MOSFET 低栅压",pk:"SOT-23",cat:"分立器件",st:"现货"},
+  {pn:"BTS50085-1TMB",b:"Infineon",d:"高边功率开关",pk:"TO-263",cat:"分立器件",st:"订货"},
+  {pn:"PIC16F877A-I/P",b:"Microchip",d:"8 位 MCU",pk:"DIP-40",cat:"MCU",st:"现货"},
+  {pn:"PIC12F675-I/SN",b:"Microchip",d:"8 位小引脚 MCU",pk:"SOIC-8",cat:"MCU",st:"现货"},
+  {pn:"ATMEGA328P-AU",b:"Microchip",d:"8 位 AVR MCU",pk:"TQFP-32",cat:"MCU",st:"现货"},
+  {pn:"MCP2515-I/SO",b:"Microchip",d:"CAN 控制器",pk:"SOIC-18",cat:"接口隔离",st:"现货"},
+  {pn:"NCP1117ST33T3G",b:"ON",d:"3.3V 1A LDO",pk:"SOT-223",cat:"电源管理",st:"现货"},
+  {pn:"NCV33272ADR2G",b:"ON",d:"双运放 车规级",pk:"SOIC-8",cat:"放大器",st:"订货"},
+  {pn:"2N7002LT1G",b:"ON",d:"60V N-MOSFET",pk:"SOT-23",cat:"分立器件",st:"现货"},
+  {pn:"TLP521-1GB",b:"TOSHIBA",d:"晶体管输出光耦",pk:"DIP-4",cat:"光耦",st:"现货"},
+  {pn:"TLP185(GB-TPL,SE",b:"TOSHIBA",d:"贴片光耦",pk:"SOP-4",cat:"光耦",st:"现货"},
+  {pn:"74HC595D",b:"NXP",d:"8 位移位寄存器",pk:"SO-16",cat:"逻辑",st:"现货"},
+  {pn:"TJA1050T",b:"NXP",d:"高速 CAN 收发器",pk:"SO-8",cat:"接口隔离",st:"现货"},
+  {pn:"PCF8574T",b:"NXP",d:"I²C 8 位 IO 扩展",pk:"SO-16",cat:"接口隔离",st:"现货"},
+  {pn:"STM32F103C8T6",b:"ST",d:"32 位 ARM Cortex-M3",pk:"LQFP-48",cat:"MCU",st:"现货"},
+  {pn:"L7805CV",b:"ST",d:"5V 1.5A 线性稳压",pk:"TO-220",cat:"电源管理",st:"现货"},
+  {pn:"M24C02-WMN6TP",b:"ST",d:"2Kb I²C EEPROM",pk:"SO-8",cat:"存储",st:"现货"},
+  {pn:"TDA7388",b:"ST",d:"4×41W 汽车功放",pk:"ZIP-25",cat:"音频",st:"现货"},
+  {pn:"TDA7850",b:"ST",d:"4×50W 汽车功放",pk:"Flexiwatt-25",cat:"音频",st:"订货"},
+  {pn:"UPC1237HA",b:"Renesas",d:"扬声器保护 IC",pk:"DIP-8",cat:"音频",st:"现货"},
+  {pn:"R5F100LEAFA",b:"Renesas",d:"RL78 16 位 MCU",pk:"LQFP-64",cat:"MCU",st:"订货"},
+  {pn:"SI2302DS",b:"VISHAY",d:"20V N-MOSFET",pk:"SOT-23",cat:"分立器件",st:"现货"},
+  {pn:"BAV99",b:"VISHAY",d:"双开关二极管",pk:"SOT-23",cat:"分立器件",st:"现货"},
+  {pn:"SS34",b:"多品牌",d:"3A 40V 肖特基",pk:"SMA",cat:"分立器件",st:"现货"},
+  {pn:"AMS1117-3.3",b:"AMS",d:"1A 3.3V LDO",pk:"SOT-223",cat:"电源管理",st:"现货"},
+  {pn:"CH340G",b:"WCH",d:"USB 转串口",pk:"SOP-16",cat:"接口隔离",st:"现货"},
+  {pn:"ESP32-WROOM-32",b:"Espressif",d:"Wi-Fi + BLE 模组",pk:"SMD-38",cat:"无线模组",st:"订货"},
+  {pn:"MP1584EN",b:"MPS",d:"3A 降压 DC-DC",pk:"SOIC-8",cat:"电源管理",st:"现货"},
+  {pn:"SX1278IMLTRT",b:"Semtech",d:"LoRa 收发器 433M",pk:"QFN-28",cat:"无线模组",st:"订货"}
+];
+
+const ICON = `<svg viewBox="0 0 64 64" fill="none"><rect x="14" y="14" width="36" height="36" rx="3" stroke="#8fa3b8" stroke-width="2"/><rect x="24" y="24" width="16" height="16" rx="1" fill="#c3d2e2"/><path d="M14 22H6M14 30H6M14 38H6M14 46H6M58 22h-8M58 30h-8M58 38h-8M58 46h-8M22 14V6M30 14V6M38 14V6M46 14V6M22 58v-8M30 58v-8M38 58v-8M46 58v-8" stroke="#a9bccf" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+/* ===== 首页 8 个推荐物料 ===== */
+(function(){
+  const pick = ["TPS5430DDA","IRLML2502TRPBF","STM32F103C8T6","TLP185(GB-TPL,SE","ADUM1201ARZ","TDA7388","NCP1117ST33T3G","UPC1237HA"];
+  const box = document.getElementById('home-goods');
+  box.innerHTML = pick.map(pn=>{
+    const p = PARTS.find(x=>x.pn===pn);
+    return `<div class="good">
+      <div class="ph"><span class="tag ${p.st==='现货'?'':'order'}">${p.st}</span>${ICON}</div>
+      <div class="bd">
+        <div class="pn">${p.pn}</div>
+        <div class="ds">${p.b} · ${p.d}</div>
+        <div class="ft"><small>${p.pk}</small><a href="#contact">询价 →</a></div>
+      </div>
+    </div>`;
+  }).join('');
+})();
+
+/* ===== 产品中心筛选 ===== */
+(function(){
+  const cats = ['全部', ...new Set(PARTS.map(p=>p.cat))];
+  const brands = ['全部品牌', ...new Set(PARTS.map(p=>p.b))];
+  const catBox = document.getElementById('cats'), brandBox = document.getElementById('brands');
+  let curCat='全部', curBrand='全部品牌', kw='';
+  catBox.innerHTML = cats.map((c,i)=>`<button class="chip ${i===0?'on':''}" data-c="${c}">${c}</button>`).join('');
+  brandBox.innerHTML = brands.map((b,i)=>`<button class="chip ${i===0?'on':''}" data-b="${b}">${b}</button>`).join('');
+  const tb = document.getElementById('tbody');
+
+  function render(){
+    const rows = PARTS.filter(p=>{
+      const okC = curCat==='全部' || p.cat===curCat;
+      const okB = curBrand==='全部品牌' || p.b===curBrand;
+      const q = kw.trim().toLowerCase();
+      const okK = !q || (p.pn+' '+p.b+' '+p.d+' '+p.pk+' '+p.cat).toLowerCase().includes(q);
+      return okC&&okB&&okK;
+    });
+    if(!rows.length){ tb.innerHTML = `<tr><td colspan="6"><div class="empty">没有匹配的型号，直接把料号发给我们报价即可。</div></td></tr>`; return; }
+    const cls = s=>s==='现货'?'s1':(s==='订货'?'s3':'s2');
+    tb.innerHTML = rows.map(p=>`<tr>
+      <td class="pn">${p.pn}</td><td>${p.b}</td><td>${p.d}</td><td>${p.pk}</td>
+      <td><span class="st ${cls(p.st)}">${p.st}</span></td>
+      <td><a href="#contact" style="color:var(--red);font-weight:700">询价</a></td>
+    </tr>`).join('');
+    document.getElementById('cnt') && (document.getElementById('cnt').textContent = rows.length);
+  }
+  catBox.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    curCat=b.dataset.c; [...catBox.children].forEach(c=>c.classList.toggle('on',c===b)); render();
+  });
+  brandBox.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    curBrand=b.dataset.b; [...brandBox.children].forEach(c=>c.classList.toggle('on',c===b)); render();
+  });
+  document.getElementById('q').addEventListener('input',e=>{kw=e.target.value; render();});
+  render();
+})();
+
+/* ===== 路由 ===== */
+const views = ['home','products','services','about','contact'];
+function route(){
+  const h = (location.hash||'#home').replace('#','');
+  const v = views.includes(h) ? h : 'home';
+  views.forEach(n=>document.getElementById('view-'+n).classList.toggle('on', n===v));
+  document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+v));
+  document.querySelectorAll('#mmenu a').forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+v));
+  document.getElementById('mmenu').style.display='none';
+  window.scrollTo({top:0,behavior:'instant'});
+  document.title = ({home:'深圳市盈捷通电子有限公司 | 电子元器件代理经销 · BOM配单 · 紧缺物料采购',
+    products:'产品中心 | 盈捷通电子', services:'服务方案 | 盈捷通电子',
+    about:'关于我们 | 盈捷通电子', contact:'联系我们 | 盈捷通电子'})[v];
+}
+window.addEventListener('hashchange',route);
+route();
+
+document.getElementById('burger').addEventListener('click',()=>{
+  const m=document.getElementById('mmenu');
+  m.style.display = m.style.display==='block' ? 'none' : 'block';
+});
+window.addEventListener('scroll',()=>{
+  document.getElementById('hdr').classList.toggle('scrolled', window.scrollY>10);
+});
+
+/* ===== 询价表单 ===== */
+document.getElementById('inq').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f = e.target;
+  const g = n => (f.elements[n].value||'').trim();
+  const subject = `【官网询价】${g('company')||g('name')} - ${g('type')}`;
+  const body = `称呼：${g('name')}\n公司：${g('company')}\n电话：${g('tel')}\n询价类型：${g('type')}\n\n型号与数量：\n${g('parts')}\n\n备注：${g('note')}`;
+  const msg = document.getElementById('fmsg');
+  msg.className='form-msg on';
+  msg.innerHTML = `已生成询价内容，正在打开邮件客户端…若未自动打开，请将以下内容发送至 <b>13537532353@163.com</b> 或加微信 <b>17688538348</b>。<br><span style="color:#5c6a7a">${body.replace(/\n/g,'<br>')}</span>`;
+  setTimeout(()=>{ location.href = `mailto:13537532353@163.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; }, 400);
+});
+</script>
+</body>
+</html>
