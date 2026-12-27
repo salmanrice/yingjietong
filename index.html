@@ -16,13 +16,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --navy:#0a1a2f; --navy2:#0f2846; --navy3:#153b63;
-  --red:#df2418; --red-d:#b81b11;
+  --navy:#062a3c; --navy2:#0a3a52; --navy3:#12536f;
+  --brand:#19648b; --red:#19648b; --red-d:#124a66;
   --ink:#111820; --gray:#5c6a7a; --gray-l:#8b98a8;
-  --line:#e4eaf1; --bg:#f5f8fb; --white:#fff;
+  --line:#dbe7f1; --bg:#f3f8fc; --white:#fff;
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --num:"Barlow","Noto Sans SC",system-ui,sans-serif;
-  --shadow:0 8px 30px rgba(10,26,47,.07);
+  --shadow:0 8px 30px rgba(6,42,60,.07);
 }
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.75;-webkit-font-smoothing:antialiased}
@@ -36,14 +36,14 @@ img{display:block;max-width:100%}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:20px}
 .topbar .tb-r{display:flex;gap:22px;align-items:center}
 .topbar a:hover{color:#fff}
-.topbar .hot{color:#ff6a5e}
+.topbar .hot{color:#5fb0da}
 
 header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
-header.scrolled{box-shadow:0 6px 24px rgba(10,26,47,.09)}
+header.scrolled{box-shadow:0 6px 24px rgba(6,42,60,.09)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
 .logo{display:flex;align-items:center;flex-shrink:0;transition:.22s}
 .logo:hover{opacity:.82}
-.brand-img{height:46px;width:auto;object-fit:contain}
+.brand-svg{height:46px;width:134px;color:var(--brand);display:block}
 .menu{display:flex;gap:6px;align-items:center}
 .menu a{padding:9px 14px;font-size:14.5px;font-weight:500;color:#2b3744;border-radius:3px;transition:.2s}
 .menu a:hover{color:var(--red)}
@@ -54,7 +54,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(10,26,47,.09)}
 .nav-tel b{font-family:var(--num);font-size:16.5px;color:var(--navy);letter-spacing:.01em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;font-size:14.5px;font-weight:700;border-radius:3px;cursor:pointer;border:1px solid transparent;transition:.22s;white-space:nowrap;font-family:var(--sans)}
 .btn-red{background:var(--red);color:#fff}
-.btn-red:hover{background:var(--red-d);transform:translateY(-1px);box-shadow:0 8px 18px rgba(223,36,24,.28)}
+.btn-red:hover{background:var(--red-d);transform:translateY(-1px);box-shadow:0 8px 18px rgba(25,100,139,.28)}
 .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
 .btn-ghost:hover{background:#fff;color:var(--navy);border-color:#fff}
 .btn-line{border-color:var(--line);color:var(--navy);background:#fff}
@@ -62,7 +62,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(10,26,47,.09)}
 .btn-sm{padding:8px 16px;font-size:13px}
 .burger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:3px;background:#fff;cursor:pointer;font-size:18px;color:var(--navy)}
 .m-menu{display:none;border-top:1px solid var(--line);background:#fff;padding:8px 0 16px}
-.m-menu a{display:block;padding:12px 4vw;font-size:15px;border-bottom:1px solid #f2f5f9}
+.m-menu a{display:block;padding:12px 4vw;font-size:15px;border-bottom:1px solid #eef5fa}
 
 /* ---------- 视图 ---------- */
 .view{display:none}
@@ -72,21 +72,21 @@ header.scrolled{box-shadow:0 6px 24px rgba(10,26,47,.09)}
 /* ---------- Hero ---------- */
 .hero{position:relative;background:var(--navy);overflow:hidden;color:#fff}
 .hero .bg{position:absolute;inset:0;background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SMyqbO4GkoPzikxstTfcLmLhnRf") center/cover no-repeat;opacity:.85}
-.hero .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,22,40,.97) 0%,rgba(8,22,40,.9) 42%,rgba(8,22,40,.45) 72%,rgba(8,22,40,.25) 100%)}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(4,27,39,.97) 0%,rgba(4,27,39,.9) 42%,rgba(4,27,39,.45) 72%,rgba(4,27,39,.25) 100%)}
 .hero .grid-l{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 30% 40%,#000 0%,transparent 78%)}
 .hero .wrap{position:relative;z-index:2;padding:96px 0 84px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.18em;color:#ff8f85;margin-bottom:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.18em;color:#8fd0ee;margin-bottom:22px}
 .eyebrow::before{content:"";width:26px;height:2px;background:var(--red)}
 .hero h1{font-size:clamp(32px,4.2vw,54px);font-weight:900;line-height:1.24;letter-spacing:.01em;max-width:15em}
-.hero h1 em{font-style:normal;color:#ff6a5e}
+.hero h1 em{font-style:normal;color:#5fb0da}
 .hero p.lead{margin-top:22px;font-size:clamp(14.5px,1.35vw,17px);color:#c2d1e1;max-width:41em;line-height:1.9}
 .hero .acts{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
 .hero .ticks{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap;font-size:13px;color:#9fb2c7}
 .hero .ticks span{display:flex;align-items:center;gap:7px}
-.hero .ticks i{width:15px;height:15px;border-radius:50%;background:rgba(223,36,24,.18);color:#ff6a5e;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:700}
+.hero .ticks i{width:15px;height:15px;border-radius:50%;background:rgba(25,100,139,.18);color:#5fb0da;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:700}
 
 /* 品牌滚动 */
-.brands{border-top:1px solid rgba(255,255,255,.1);background:rgba(6,18,34,.72);position:relative;z-index:2}
+.brands{border-top:1px solid rgba(255,255,255,.1);background:rgba(4,23,34,.72);position:relative;z-index:2}
 .brands .wrap{display:flex;align-items:center;gap:26px;padding:16px 0;overflow:hidden}
 .brands .lb{font-size:11.5px;letter-spacing:.16em;color:#7d92a9;white-space:nowrap;font-weight:700;border-right:1px solid rgba(255,255,255,.12);padding-right:26px}
 .marquee{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
@@ -108,9 +108,9 @@ header.scrolled{box-shadow:0 6px 24px rgba(10,26,47,.09)}
 .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .svc{background:#fff;border:1px solid var(--line);border-radius:4px;padding:32px 26px;position:relative;overflow:hidden;transition:.28s}
 .svc::after{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:.35s}
-.svc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(10,26,47,.1);border-color:transparent}
+.svc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(6,42,60,.1);border-color:transparent}
 .svc:hover::after{transform:scaleX(1)}
-.svc .ico{width:48px;height:48px;border-radius:4px;background:#0f2846;color:#fff;display:grid;place-items:center;margin-bottom:20px}
+.svc .ico{width:48px;height:48px;border-radius:4px;background:#0a3a52;color:#fff;display:grid;place-items:center;margin-bottom:20px}
 .svc .ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .svc h3{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:10px}
 .svc p{font-size:13.5px;color:var(--gray);line-height:1.85;min-height:74px}
@@ -136,18 +136,18 @@ header.scrolled{box-shadow:0 6px 24px rgba(10,26,47,.09)}
 .promise{background:var(--navy);color:#fff;padding:52px 0}
 .promise .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
 .promise .it b{display:block;font-family:var(--num);font-size:34px;font-weight:700;color:#fff;line-height:1.1}
-.promise .it b i{color:#ff6a5e;font-style:normal;font-size:.6em}
+.promise .it b i{color:#5fb0da;font-style:normal;font-size:.6em}
 .promise .it h4{font-size:14.5px;font-weight:700;margin:10px 0 6px;color:#fff}
 .promise .it p{font-size:12.5px;color:#93a7bd;line-height:1.7}
 
 /* 物料卡 */
 .goods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .good{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;transition:.25s;display:flex;flex-direction:column}
-.good:hover{border-color:#c9d6e4;box-shadow:0 14px 30px rgba(10,26,47,.09);transform:translateY(-4px)}
-.good .ph{background:linear-gradient(160deg,#eef3f9,#dfe8f2);height:112px;display:grid;place-items:center;position:relative}
+.good:hover{border-color:#c9d6e4;box-shadow:0 14px 30px rgba(6,42,60,.09);transform:translateY(-4px)}
+.good .ph{background:linear-gradient(160deg,#e9f3fa,#d5e7f4);height:112px;display:grid;place-items:center;position:relative}
 .good .ph svg{width:56px;height:56px}
 .good .tag{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:2px;letter-spacing:.04em}
-.good .tag.order{background:#5b7086}
+.good .tag.order{background:#4d7c93}
 .good .bd{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
 .good .pn{font-family:var(--num);font-size:15px;font-weight:700;color:var(--navy);letter-spacing:.01em}
 .good .ds{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.6;flex:1}
@@ -183,29 +183,29 @@ header.scrolled{box-shadow:0 6px 24px rgba(10,26,47,.09)}
 /* 产品中心 */
 .tools{background:#fff;border:1px solid var(--line);border-radius:4px;padding:18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
 .tools input[type=search]{flex:1;min-width:220px;border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-size:14px;font-family:var(--sans);outline:none}
-.tools input[type=search]:focus{border-color:var(--navy3);box-shadow:0 0 0 3px rgba(21,59,99,.08)}
+.tools input[type=search]:focus{border-color:var(--navy3);box-shadow:0 0 0 3px rgba(18,83,111,.08)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 15px;font-size:13px;color:#3a4757;cursor:pointer;transition:.2s;font-family:var(--sans)}
 .chip:hover{border-color:#b6c6d8}
 .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .tbl-wrap{border:1px solid var(--line);border-radius:4px;overflow:auto;background:#fff}
 table.pd{width:100%;border-collapse:collapse;min-width:840px}
-table.pd th{background:#f2f6fa;text-align:left;font-size:12.5px;font-weight:700;color:#43536a;padding:13px 16px;letter-spacing:.04em;border-bottom:1px solid var(--line);white-space:nowrap}
-table.pd td{padding:14px 16px;border-bottom:1px solid #eef2f7;font-size:13.5px;color:#33404f}
+table.pd th{background:#edf4fa;text-align:left;font-size:12.5px;font-weight:700;color:#43536a;padding:13px 16px;letter-spacing:.04em;border-bottom:1px solid var(--line);white-space:nowrap}
+table.pd td{padding:14px 16px;border-bottom:1px solid #edf3f9;font-size:13.5px;color:#33404f}
 table.pd tr:last-child td{border-bottom:none}
-table.pd tbody tr:hover{background:#fafcff}
+table.pd tbody tr:hover{background:#f8fcff}
 table.pd td.pn{font-family:var(--num);font-weight:700;color:var(--navy);letter-spacing:.01em;font-size:14px}
 .st{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:2px;letter-spacing:.02em}
 .st.s1{background:#e8f6ee;color:#128a4b}
 .st.s2{background:#fff4e5;color:#a5600c}
-.st.s3{background:#eef1f5;color:#5b6b7d}
+.st.s3{background:#edf2f7;color:#5b6b7d}
 .tbl-note{font-size:12.5px;color:var(--gray-l);margin-top:14px;line-height:1.7}
 .empty{padding:50px 20px;text-align:center;color:var(--gray);font-size:14px}
 
 /* 服务详情 */
 .svc-row{display:grid;grid-template-columns:80px 1fr;gap:30px;padding:38px 0;border-bottom:1px solid var(--line)}
 .svc-row:last-child{border-bottom:none}
-.svc-row .no{font-family:var(--num);font-size:40px;font-weight:700;color:#dbe4ee;line-height:1}
+.svc-row .no{font-family:var(--num);font-size:40px;font-weight:700;color:#d8e6f0;line-height:1}
 .svc-row h3{font-size:21px;font-weight:900;color:var(--navy);margin-bottom:12px}
 .svc-row p{color:var(--gray);font-size:14.5px;line-height:1.95;max-width:70em}
 .svc-row ul{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;list-style:none}
@@ -225,7 +225,7 @@ table.pd td.pn{font-family:var(--num);font-weight:700;color:var(--navy);letter-s
 .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px}
 .info-list{display:grid;gap:18px;margin-top:8px}
 .info{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:4px;padding:20px 22px;background:#fff}
-.info .ic{width:40px;height:40px;border-radius:3px;background:#f1f5fa;display:grid;place-items:center;flex-shrink:0}
+.info .ic{width:40px;height:40px;border-radius:3px;background:#edf4fa;display:grid;place-items:center;flex-shrink:0}
 .info .ic svg{width:19px;height:19px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .info small{display:block;font-size:11.5px;color:var(--gray-l);letter-spacing:.1em;margin-bottom:3px}
 .info b{font-size:15px;color:var(--navy);font-weight:700;line-height:1.55;display:block}
@@ -237,21 +237,21 @@ form.inq .hint{font-size:12.5px;color:var(--gray);margin-bottom:20px}
 .fld{display:flex;flex-direction:column;gap:6px}
 .fld.full{grid-column:1/-1}
 .fld label{font-size:12.5px;color:#43536a;font-weight:500}
-.fld input,.fld select,.fld textarea{border:1px solid var(--line);border-radius:3px;padding:11px 13px;font-size:13.5px;font-family:var(--sans);color:var(--ink);outline:none;background:#fcfdfe;transition:.2s}
-.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--navy3);background:#fff;box-shadow:0 0 0 3px rgba(21,59,99,.07)}
+.fld input,.fld select,.fld textarea{border:1px solid var(--line);border-radius:3px;padding:11px 13px;font-size:13.5px;font-family:var(--sans);color:var(--ink);outline:none;background:#fbfdff;transition:.2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--navy3);background:#fff;box-shadow:0 0 0 3px rgba(18,83,111,.07)}
 .fld textarea{resize:vertical;min-height:96px}
 form.inq .btn{margin-top:18px;width:100%}
 .form-msg{display:none;margin-top:14px;font-size:13px;color:#128a4b;background:#e8f6ee;border-radius:3px;padding:12px 14px;line-height:1.7}
 .form-msg.on{display:block}
 
 /* 页脚 */
-footer{background:#081422;color:#8fa3b8;padding:64px 0 0;font-size:13.5px}
+footer{background:#041b27;color:#8fa3b8;padding:64px 0 0;font-size:13.5px}
 .f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:44px;padding-bottom:46px;border-bottom:1px solid rgba(255,255,255,.09)}
 .f-top h5{font-size:12.5px;letter-spacing:.16em;color:#fff;font-weight:700;margin-bottom:18px}
 .f-top a,.f-top p{display:block;color:#8fa3b8;line-height:2.1;font-size:13px}
 .f-top a:hover{color:#fff}
 .f-logo{display:flex;align-items:center;margin-bottom:18px}
-.f-logo img{height:40px;width:auto;object-fit:contain;opacity:.96}
+.f-logo .f-brand{height:38px;width:111px;color:#fff;display:block;opacity:.96}
 .f-bot{display:flex;justify-content:space-between;gap:20px;padding:20px 0 28px;font-size:12.5px;color:#6f8599;flex-wrap:wrap}
 
 @media (max-width:1080px){
@@ -261,7 +261,7 @@ footer{background:#081422;color:#8fa3b8;padding:64px 0 0;font-size:13.5px}
   .f-top{grid-template-columns:1fr 1fr}
   .menu,.nav-tel{display:none}
   .burger{display:block}
-  .brand-img{height:38px}
+  .brand-svg{height:38px;width:111px}
   .nav{height:66px}
 }
 @media (max-width:640px){
@@ -302,6 +302,23 @@ footer{background:#081422;color:#8fa3b8;padding:64px 0 0;font-size:13.5px}
 </style>
 </head>
 <body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="yjt-logo" viewBox="-2 -2 396 136"><g id="swallow" transform="translate(10,8) scale(0.6) translate(-195.7,-18.5) translate(43 -41) scale(.41)">
+<path fill-rule="evenodd" d="M532 145C584 225 692 317 752 331C792 304 836 305 882 323C834 343 824 391 795 430C757 485 717 491 630 516C545 540 471 583 405 624C453 587 497 552 534 524C630 492 643 466 690 414C712 389 719 394 742 393Q761 392 774 379L790 358A12 12 0 1 0 783 353L766 372Q755 384 740 384Q723 384 715 385L694 364H670V357H683V349H670V344Q670 338 664 338H660V317A9 9 0 1 0 652 317V338H642V318L587 263A9 9 0 1 0 581 269L634 322V338H628Q622 338 622 344V348H609V356H622V368H609V376H622V380Q622 386 628 386H632V399H640V386H652V399H660V386H664Q670 386 670 380V372H691L706 387Q695 393 684 407L642 456C571 394 521 255 532 145Z M630 346H662V378H630Z"/>
+
+<path  d="M372.5 265.5C420 304 486 332 553 341.5C575 395 601 434 637 461L625 471C513 476 407 391 372.5 265.5Z"/>
+<path d="M377 544C449 531 520 501 563 472Q591 478 617 477C566 509 484 541 377 544Z"/>
+</g><g id="Yingjet" transform="translate(150,20) scale(0.40) translate(-9,-254) translate(18 268)" fill-rule="evenodd">
+<path d="M-9 0C27 -6 40 9 52 31L65 54L90 2H121L78 81V128H50V81L28 43C18 25 7 21-9 22Z"/>
+<path d="M129 36H155V128H129Z"/><circle cx="142" cy="12" r="14.8"/>
+<path d="M170 36H196V46C202 38 211 33.5 223 33.5C245 33.5 257 48.5 257 71V128H231V75C231 62 225 56.5 215 56.5C203 56.5 196 64 196 77V128H170Z"/>
+<path d="M338 36H364V122C364 154 345 169 314 169C295 169 280 163 269 153L282 136C293 144 303 148 314 148C330 148 338 140 338 126V117C331 125 321 129 309 129C284 129 266 109 266 81.5C266 54 284 33.5 309 33.5Q327 33.5 338 46ZM338 81.5C338 67 328 56.5 315 56.5C302 56.5 292 67 292 81.5C292 96 302 106 315 106C328 106 338 96 338 81.5Z"/>
+<path d="M379 36H405V130Q405 169 369 169V147Q379 146 379 130Z"/>
+<path transform="translate(0 -5)" d="M395 -9H400C398 6 403 10 414 10H418L416 15C398 15 394 21 388 32H383C386 19 381 15 369 15H366L368 10C383 10 389 5 395 -9Z"/>
+<path d="M510 90H441C443 103 452 110 464 110Q478 110 483 101H509C502 120 486 131 463 131C434 131 414 110 414 82C414 54 435 33.5 463 33.5C493 33.5 514 57 510 90ZM441 72H484C481 60 474 55 463 55Q446 55 441 72Z"/>
+<path d="M526 12H552V36H574V58H552V93Q552 109 574 105V127C544 134 526 124 526 98V58H513V36H526Z"/>
+</g><g id="SimSun" transform="translate(225,100) scale(0.42) translate(-202.7,-471.1) translate(-326 0)" stroke="currentColor" stroke-width="9"><path transform="translate(526.266 517) scale(0.056)" d="M652.34,-593.75L695.31,-726.56 355.47,-726.56C339.84,-596.35 308.59,-495.44 261.72,-423.83 214.84,-352.21 144.53,-291.67 50.78,-242.19L42.97,-253.91C126.3,-313.8 186.2,-378.26 222.66,-447.27 259.11,-516.28 285.16,-609.38 300.78,-726.56L242.19,-726.56C208.33,-726.56,177.08,-722.66,148.44,-714.84L113.28,-750 691.41,-750 722.66,-789.06 781.25,-734.38 742.19,-714.84 699.22,-585.94 804.69,-585.94 835.94,-621.09 890.63,-570.31 859.38,-550.78C835.94,-444.01 820.96,-382.81 814.45,-367.19 807.94,-351.56 798.18,-336.59 785.16,-322.27 772.14,-307.94 747.4,-295.57 710.94,-285.16 713.54,-319.01 684.9,-345.05 625,-363.28L628.91,-378.91C691.41,-365.89 728.52,-360.68 740.23,-363.28 751.95,-365.89 761.72,-375.65 769.53,-392.58 777.34,-409.51 790.36,-466.15 808.59,-562.5L699.22,-562.5 667.97,-535.16 625,-578.13z M347.66,-605.47L531.25,-605.47 562.5,-640.63 617.19,-589.84 589.84,-574.22C566.41,-516.93 542.97,-472.66 519.53,-441.41 550.78,-417.97 570.31,-401.04 578.13,-390.63 585.94,-380.21 589.84,-369.79 589.84,-359.38 589.84,-348.96 587.89,-337.89 583.98,-326.17 580.08,-314.45 575.52,-308.59 570.31,-308.59 565.1,-308.59 558.59,-316.41 550.78,-332.03 535.16,-358.07 514.32,-385.42 488.28,-414.06 441.41,-369.79 376.3,-332.03 292.97,-300.78L289.06,-312.5C361.98,-354.17 419.27,-398.44 460.94,-445.31 434.9,-471.35 406.25,-496.09 375,-519.53L382.81,-531.25C416.67,-513.02 449.22,-492.19 480.47,-468.75 501.3,-497.4 519.53,-535.16 535.16,-582.03L476.56,-582.03C442.71,-582.03,411.46,-578.13,382.81,-570.31z M750,-230.47L613.28,-230.47 613.28,27.34 750,27.34z M191.41,27.34C191.41,-87.24,190.1,-191.41,187.5,-285.16L242.19,-253.91 746.09,-253.91 773.44,-292.97 832.03,-246.09 800.78,-218.75 800.78,27.34 832.03,27.34 886.72,-23.44 953.13,50.78 175.78,50.78C141.93,50.78,110.68,54.69,82.03,62.5L46.88,27.34z M375,-230.47L242.19,-230.47 242.19,27.34 375,27.34z M562.5,-230.47L425.78,-230.47 425.78,27.34 562.5,27.34z"/>
+<path transform="translate(598.891 517) scale(0.056)" d="M632.81,-421.88L632.81,-320.31 765.63,-320.31 765.63,-421.88z M582.03,-687.5C582.03,-731.77,580.73,-776.04,578.13,-820.31L667.97,-777.34 632.81,-746.09 632.81,-687.5 800.78,-687.5 843.75,-730.47 910.16,-664.06 632.81,-664.06 632.81,-570.31 761.72,-570.31 792.97,-605.47 851.56,-554.69 816.41,-531.25 816.41,-445.31 847.66,-445.31 890.63,-488.28 957.03,-421.88 816.41,-421.88C816.41,-364.58,817.71,-317.71,820.31,-281.25L765.63,-257.81 765.63,-296.88 632.81,-296.88 632.81,-183.59 773.44,-183.59 816.41,-226.56 882.81,-160.16 632.81,-160.16 632.81,-15.63C692.71,2.6 753.91,12.37 816.41,13.67 878.91,14.97 927.08,13.02 960.94,7.81L960.94,23.44C916.67,33.85 893.23,53.39 890.63,82.03 794.27,79.43 708.98,64.45 634.77,37.11 560.55,9.77 490.89,-40.36 425.78,-113.28 381.51,-27.34 316.41,41.67 230.47,93.75L222.66,82.03C256.51,50.78 284.51,21.48 306.64,-5.86 328.78,-33.2 349.61,-69.01 369.14,-113.28 388.67,-157.55 403.65,-210.94 414.06,-273.44L496.09,-222.66 460.94,-199.22 433.59,-132.81C490.89,-83.33,540.36,-49.48,582.03,-31.25L582.03,-296.88 457.03,-296.88 421.88,-289.06 390.63,-320.31 582.03,-320.31 582.03,-421.88 406.25,-421.88 371.09,-414.06 339.84,-445.31 582.03,-445.31 582.03,-546.88 460.94,-546.88 425.78,-539.06 394.53,-570.31 582.03,-570.31 582.03,-664.06 406.25,-664.06 371.09,-656.25 339.84,-687.5z M632.81,-546.88L632.81,-445.31 765.63,-445.31 765.63,-546.88z M238.28,-421.88L335.94,-492.19 343.75,-476.56 238.28,-382.81 238.28,-23.44C238.28,20.83 213.54,53.39 164.06,74.22 166.67,48.18 135.42,20.83 70.31,-7.81L70.31,-23.44C122.4,-13.02 154.95,-9.11 167.97,-11.72 180.99,-14.32 187.5,-24.74 187.5,-42.97L187.5,-343.75C138.02,-299.48,102.86,-264.32,82.03,-238.28L31.25,-304.69C62.5,-315.1,114.58,-345.05,187.5,-394.53L187.5,-570.31 101.56,-570.31 66.41,-562.5 35.16,-593.75 187.5,-593.75C187.5,-692.71,186.2,-768.23,183.59,-820.31L277.34,-773.44 238.28,-746.09 238.28,-593.75 269.53,-593.75 308.59,-632.81 371.09,-570.31 238.28,-570.31z"/>
+<path transform="translate(671.516 517) scale(0.056)" d="M410.16,-558.59L410.16,-441.41 582.03,-441.41 582.03,-558.59z M632.81,-558.59L632.81,-441.41 816.41,-441.41 816.41,-558.59z M410.16,-417.97L410.16,-300.78 582.03,-300.78 582.03,-417.97z M632.81,-417.97L632.81,-300.78 816.41,-300.78 816.41,-417.97z M691.41,-128.91C733.07,-126.3 764.32,-125 785.16,-125 805.99,-125 816.41,-135.42 816.41,-156.25L816.41,-277.34 632.81,-277.34 632.81,-101.56 582.03,-78.13 582.03,-277.34 410.16,-277.34 410.16,-89.84 355.47,-66.41C358.07,-136.72 359.38,-231.77 359.38,-351.56 359.38,-471.35 358.07,-561.2 355.47,-621.09L421.88,-582.03 589.84,-582.03C584.64,-623.7,554.69,-660.16,500,-691.41L507.81,-703.13C552.08,-695.31,595.05,-678.39,636.72,-652.34L753.91,-746.09 492.19,-746.09C455.73,-746.09,423.18,-742.19,394.53,-734.38L359.38,-769.53 757.81,-769.53 792.97,-804.69 863.28,-730.47C821.61,-733.07 750,-703.13 648.44,-640.63 651.04,-635.42 652.34,-627.6 652.34,-617.19 652.34,-604.17 645.83,-592.45 632.81,-582.03L808.59,-582.03 835.94,-621.09 894.53,-578.13 867.19,-550.78 867.19,-136.72C869.79,-92.45 845.05,-61.2 792.97,-42.97 790.36,-79.43 756.51,-102.86 691.41,-113.28z M113.28,-761.72L121.09,-769.53C157.55,-751.3 186.85,-733.07 208.98,-714.84 231.12,-696.61 242.19,-678.39 242.19,-660.16 242.19,-641.93 236.98,-626.95 226.56,-615.23 216.15,-603.52 208.33,-597.66 203.13,-597.66 192.71,-597.66 184.9,-609.38 179.69,-632.81 171.88,-666.67 149.74,-709.64 113.28,-761.72z M246.09,-125C272.14,-93.75 306.64,-67.06 349.61,-44.92 392.58,-22.79 470.05,-9.77 582.03,-5.86 694.01,-1.95 820.31,-7.81 960.94,-23.44L960.94,-7.81C908.85,5.21 884.11,28.65 886.72,62.5 764.32,62.5 664.71,59.9 587.89,54.69 511.07,49.48 448.57,38.41 400.39,21.48 352.21,4.56 313.8,-19.53 285.16,-50.78 253.91,-82.03 231.77,-97.01 218.75,-95.7 205.73,-94.4 185.55,-78.78 158.2,-48.83 130.86,-18.88 110.68,9.11 97.66,35.16L39.06,-15.63C78.13,-54.69,130.21,-88.54,195.31,-117.19L195.31,-445.31 167.97,-445.31C134.11,-445.31,102.86,-441.41,74.22,-433.59L39.06,-468.75 191.41,-468.75 214.84,-507.81 277.34,-460.94 246.09,-433.59z"/></g></symbol></svg>
 
 <!-- ===== 顶栏 ===== -->
 <div class="topbar">
@@ -317,7 +334,7 @@ footer{background:#081422;color:#8fa3b8;padding:64px 0 0;font-size:13.5px}
 <header id="hdr">
   <div class="wrap nav">
     <a class="logo" href="#home" aria-label="深圳市盈捷通电子有限公司">
-      <img class="brand-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NQSobfNCOojk1Gx7wzHc4MhdnSg" alt="盈捷通 YINGJIETONG ELECTRONICS">
+      <svg class="brand-svg" viewBox="-2 -2 396 136" role="img" aria-label="盈捷通 Yingjet"><use href="#yjt-logo"/></svg>
     </a>
     <nav class="menu" id="menu">
       <a href="#home" class="active">首页</a>
@@ -735,7 +752,7 @@ footer{background:#081422;color:#8fa3b8;padding:64px 0 0;font-size:13.5px}
   <div class="wrap">
     <div class="f-top">
       <div>
-        <div class="f-logo"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E5RLbK1IpoP8rYxISnlc818DnEe" alt="盈捷通 YINGJIETONG ELECTRONICS"></div>
+        <div class="f-logo"><svg class="f-brand" viewBox="-2 -2 396 136" role="img" aria-label="盈捷通 Yingjet"><use href="#yjt-logo"/></svg></div>
         <p>深圳市盈捷通电子有限公司<br>专业分销世界各大 IC 品牌产品，提供 BOM 配单、紧缺物料采购、降本替代与呆滞库存处理服务。</p>
       </div>
       <div>
