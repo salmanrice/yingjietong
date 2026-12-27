@@ -278,6 +278,8 @@ footer{background:#0b3547;color:#8fa3b8;padding:64px 0 0;font-size:13.5px}
   .f-top{grid-template-columns:1fr}
   .topbar .tb-r a:not(.hot){display:none}
   .hero .wrap{padding:64px 0 56px}
+  .apps{grid-template-columns:1fr}
+  .flow .no{width:46px;font-size:28px}
 }
 
 /* 库存统计条 */
@@ -341,6 +343,22 @@ footer{background:linear-gradient(180deg,#0b3f57 0%,#14536c 52%,#1b6483 100%)}
 .page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,36,51,.84) 0%,rgba(9,46,64,.62) 36%,rgba(12,58,79,.3) 66%,rgba(14,66,88,.08) 84%,transparent 96%)}
 .page-hero .bg{display:none}
 .page-hero .wrap{position:relative;z-index:3}
+
+/* 应用领域 */
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.app{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px 18px;transition:.25s}
+.app:hover{border-color:#c9d6e4;box-shadow:0 12px 26px rgba(15,76,102,.08);transform:translateY(-3px)}
+.app .ico{flex-shrink:0;width:44px;height:44px;border-radius:4px;background:linear-gradient(140deg,#3ea6d2,#1e7fa9);color:#fff;display:grid;place-items:center}
+.app .ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app h4{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.app p{font-size:12.5px;color:var(--gray);line-height:1.65}
+
+/* 合作流程 */
+.flow .st{display:flex;gap:20px;padding:26px 4px;border-bottom:1px dashed var(--line)}
+.flow .st:last-child{border-bottom:none;padding-bottom:0}
+.flow .no{font-family:var(--num);font-size:34px;font-weight:700;color:#cde7f3;line-height:1;flex-shrink:0;width:60px}
+.flow .st h4{font-size:16.5px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.flow .st p{font-size:13px;color:var(--gray);line-height:1.75}
 </style>
 </head>
 <body>
@@ -475,7 +493,7 @@ footer{background:linear-gradient(180deg,#0b3f57 0%,#14536c 52%,#1b6483 100%)}
   <div class="sec alt">
     <div class="wrap split">
       <div class="pic">
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S1nibOTHqoHLz2x4BPNcbibdnab" alt="盈捷通电子元器件仓储与编带料盘">
+        <img src="warehouse.jpg" alt="盈捷通电子元器件仓储与编带料盘">
         <div class="badge"><b>2015</b><span>成立至今</span></div>
       </div>
       <div>
@@ -488,6 +506,49 @@ footer{background:linear-gradient(180deg,#0b3f57 0%,#14536c 52%,#1b6483 100%)}
           <div><b>7×24</b><span>紧急响应</span></div>
           <div><b>100<i>%</i></b><span>原装承诺</span></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 应用领域 -->
+  <div class="sec">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head left" style="margin-bottom:30px">
+          <div class="k">APPLICATIONS</div>
+          <h2>覆盖六大应用领域</h2>
+          <p>从一颗料到一个方案，产品与技术支持已深入多个行业场景。</p>
+        </div>
+        <div class="apps">
+          <div class="app">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8a10 10 0 0 1 16 0M7 11.5a6 6 0 0 1 10 0M10 15a2 2 0 0 1 4 0"/><circle cx="12" cy="19" r="1"/></svg></div>
+            <div><h4>网络通讯</h4><p>交换机、路由器、光模块与基站类物料配单</p></div>
+          </div>
+          <div class="app">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01"/></svg></div>
+            <div><h4>楼宇安防</h4><p>门禁、监控、消防与楼控系统器件供应</p></div>
+          </div>
+          <div class="app">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 15l1.6-4.2A2 2 0 0 1 7.5 9.5h9a2 2 0 0 1 1.9 1.3L20 15M5 15v4M19 15v4M7 19h10"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg></div>
+            <div><h4>汽车电子</h4><p>车载影音、车身控制与车规级器件渠道</p></div>
+          </div>
+          <div class="app">
+            <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+            <div><h4>工业控制</h4><p>PLC、变频器、伺服与工控仪表核心料</p></div>
+          </div>
+          <div class="app">
+            <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="1.5"/><path d="M21 10.5v3M6.5 10.5v3M10 10.5v3"/></svg></div>
+            <div><h4>电源管理</h4><p>电源芯片、功率器件与电源模块配套</p></div>
+          </div>
+          <div class="app">
+            <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18.5h2"/></svg></div>
+            <div><h4>消费电子</h4><p>智能穿戴、智能家居与消费终端器件</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="pic">
+        <img src="wafer.jpg" alt="半导体晶圆与集成电路">
+        <div class="badge"><b>6</b><span>大应用领域</span></div>
       </div>
     </div>
   </div>
@@ -531,7 +592,30 @@ footer{background:linear-gradient(180deg,#0b3f57 0%,#14536c 52%,#1b6483 100%)}
           <div><b>开盖与成分分析</b><span>争议物料送第三方实验室</span></div>
         </div>
       </div>
-      <div class="pic"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S1nibOTHqoHLz2x4BPNcbibdnab" alt="来料检验与仓储管理" style="border-radius:4px;width:100%;aspect-ratio:16/10;object-fit:cover"></div>
+      <div class="pic"><img src="qc.jpg" alt="来料检验与检测设备" style="border-radius:4px;width:100%;aspect-ratio:16/10;object-fit:cover"></div>
+    </div>
+  </div>
+
+  <!-- 合作流程 -->
+  <div class="sec alt">
+    <div class="wrap split">
+      <div class="pic">
+        <img src="smt.jpg" alt="SMT 贴片生产线">
+        <div class="badge"><b>4</b><span>步到位</span></div>
+      </div>
+      <div>
+        <div class="sec-head left" style="margin-bottom:8px">
+          <div class="k">HOW WE WORK</div>
+          <h2>四步，从询价到交付</h2>
+          <p>流程透明、响应迅速，让每一次合作都省心。</p>
+        </div>
+        <div class="flow">
+          <div class="st"><div class="no">01</div><div><h4>提交需求</h4><p>发型号、BOM 或实物图片，说清用途与用量</p></div></div>
+          <div class="st"><div class="no">02</div><div><h4>快速报价</h4><p>常规型号 2 小时内回价，缺料同步给替代方案</p></div></div>
+          <div class="st"><div class="no">03</div><div><h4>备货质检</h4><p>原厂或授权渠道出货，来料检测合格后才交付</p></div></div>
+          <div class="st"><div class="no">04</div><div><h4>交付对账</h4><p>深圳发货，专票结算，账期可谈</p></div></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -703,7 +787,7 @@ footer{background:linear-gradient(180deg,#0b3f57 0%,#14536c 52%,#1b6483 100%)}
         </div>
       </div>
       <div class="pic">
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S1nibOTHqoHLz2x4BPNcbibdnab" alt="盈捷通仓库与物料管理">
+        <img src="hero.jpg" alt="集成电路与 PCB 精密元器件">
         <div class="badge"><b>11</b><span>YEARS</span></div>
       </div>
     </div>
