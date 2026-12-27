@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>深圳市盈捷通电子有限公司 | 电子元器件代理经销 · BOM配单 · 紧缺物料采购</title>
 <meta name="description" content="深圳市盈捷通电子有限公司成立于2015年，专注 TI、ADI、Infineon、Microchip、ON、TOSHIBA、NXP、ST 等品牌电子元器件分销，提供 BOM 配单、紧缺物料采购、降本替代与呆滞库存处理服务。">
+<meta name="keywords" content="电子元器件,元器件分销,BOM配单,紧缺物料,盈捷通,YINGJET,深圳电子元器件">
+<link rel="canonical" href="https://www.yingjet.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="深圳市盈捷通电子有限公司">
+<meta property="og:title" content="深圳市盈捷通电子有限公司 | 电子元器件代理经销 · BOM配单">
+<meta property="og:description" content="2015 年成立于深圳，2300+ 常备型号现货，BOM 整体配单、紧缺物料采购、降本替代与呆滞库存处理。">
+<meta property="og:url" content="https://www.yingjet.com/">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Barlow:wght@500;600;700&display=swap">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -692,7 +699,7 @@ footer{background:#081422;color:#8fa3b8;padding:64px 0 0;font-size:13.5px}
           </div>
           <div class="info">
             <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></div>
-            <div><small>邮箱</small><b class="n" style="font-size:15px">13537532353@163.com</b></div>
+            <div><small>邮箱</small><b class="n" style="font-size:15px">sales@yingjet.com</b><b class="n" style="font-size:13px;color:var(--gray);font-weight:400">info@yingjet.com</b></div>
           </div>
           <div class="info">
             <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></div>
@@ -743,7 +750,8 @@ footer{background:#081422;color:#8fa3b8;padding:64px 0 0;font-size:13.5px}
         <h5>联系方式</h5>
         <p>电话：0755-8853 8348</p>
         <p>手机 / 微信：176 8853 8348</p>
-        <p>邮箱：13537532353@163.com</p>
+        <p>邮箱：sales@yingjet.com</p>
+        <p>官网：www.yingjet.com</p>
         <p>地址：深圳市宝安区西乡街道固兴社区福荣路268号宏发工业区D栋2层</p>
       </div>
     </div>
@@ -901,8 +909,8 @@ document.getElementById('inq').addEventListener('submit',e=>{
   const body = `称呼：${g('name')}\n公司：${g('company')}\n电话：${g('tel')}\n询价类型：${g('type')}\n\n型号与数量：\n${g('parts')}\n\n备注：${g('note')}`;
   const msg = document.getElementById('fmsg');
   msg.className='form-msg on';
-  msg.innerHTML = `已生成询价内容，正在打开邮件客户端…若未自动打开，请将以下内容发送至 <b>13537532353@163.com</b> 或加微信 <b>17688538348</b>。<br><span style="color:#5c6a7a">${body.replace(/\n/g,'<br>')}</span>`;
-  setTimeout(()=>{ location.href = `mailto:13537532353@163.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; }, 400);
+  msg.innerHTML = `已生成询价内容，正在打开邮件客户端…若未自动打开，请将以下内容发送至 <b>sales@yingjet.com</b> 或加微信 <b>17688538348</b>。<br><span style="color:#5c6a7a">${body.replace(/\n/g,'<br>')}</span>`;
+  setTimeout(()=>{ location.href = `mailto:sales@yingjet.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; }, 400);
 });
 </script>
 </body>
