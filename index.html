@@ -828,19 +828,31 @@ const STOCK_RAW="RK73H2BTTD1001F~0~0~0~4938295;RK73H2BTTD 1001 F~0~0~0~4936290;R
 const STOCK=STOCK_RAW.split(';').map(s=>{const a=s.split('~');return{pn:a[0],b:BRANDS[+a[1]]||'其他',pk:PKGS[+a[2]]||'',bt:BATCHES[+a[3]]||'',qty:+a[4]||0,st:'现货'};});
 const STOCK_TOTAL=64604138;
 
+/* 重点常备型号（提取自最新库存表最前 8 条，厂商已更新） */
+const HOT=[
+ {pn:"DMP6350S-7",brand:"DIODES/美台",pkg:"SOT-23-3",batch:"26+",qty:12000},
+ {pn:"DMN6140L-7",brand:"DIODES/美台",pkg:"SOT-23-3",batch:"26+",qty:12000},
+ {pn:"GRM32EC72A106KE05L",brand:"MURATA/村田",pkg:"1210",batch:"26+",qty:80000},
+ {pn:"STM32L471VET6TR",brand:"ST/意法",pkg:"LQFP-100",batch:"23+",qty:8000},
+ {pn:"STM32L471VET6",brand:"ST/意法",pkg:"LQFP-100",batch:"23+",qty:8000},
+ {pn:"KTY84-130",brand:"NXP/恩智浦",pkg:"SOD-68",batch:"15+",qty:380},
+ {pn:"LM321H-TR",brand:"GAINSIL/聚洵",pkg:"",batch:"25+",qty:10200},
+ {pn:"SI7113ADN-T1-GE3",brand:"VISHAY/威世",pkg:"PowerPAK-1212-8",batch:"25+",qty:3000}
+];
+HOT.forEach(h=>{const m=STOCK.find(p=>p.pn===h.pn);if(m){m.b=h.brand;m.pk=h.pkg;m.bt=h.batch;m.qty=h.qty;}});
+
 const ICON = `<svg viewBox="0 0 64 64" fill="none"><rect x="14" y="14" width="36" height="36" rx="3" stroke="#8fa3b8" stroke-width="2"/><rect x="24" y="24" width="16" height="16" rx="1" fill="#c3d2e2"/><path d="M14 22H6M14 30H6M14 38H6M14 46H6M58 22h-8M58 30h-8M58 38h-8M58 46h-8M22 14V6M30 14V6M38 14V6M46 14V6M22 58v-8M30 58v-8M38 58v-8M46 58v-8" stroke="#a9bccf" stroke-width="2" stroke-linecap="round"/></svg>`;
 
 /* ===== 首页 8 个推荐物料（取自真实库存） ===== */
 (function(){
   const box = document.getElementById('home-goods');
   if(!box) return;
-  const pick = STOCK.slice(0,8);
-  box.innerHTML = pick.map(p=>`<div class="good">
+  box.innerHTML = HOT.map(h=>`<div class="good">
       <div class="ph"><span class="tag">现货</span>${ICON}</div>
       <div class="bd">
-        <div class="pn">${p.pn}</div>
-        <div class="ds">${p.b} · ${p.pk||'—'}</div>
-        <div class="ft"><small>${fmtQty(p.qty)} 只</small><a href="#contact">询价 →</a></div>
+        <div class="pn">${h.pn}</div>
+        <div class="ds">${h.brand} · ${h.pkg||'—'}</div>
+        <div class="ft"><small>${fmtQty(h.qty)} 只</small><a href="#contact">询价 →</a></div>
       </div>
     </div>`).join('');
 })();
@@ -879,7 +891,10 @@ function fmtFull(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
       return okB && okQ;
     });
     rows.sort((a,b)=> sortKey==='qty' ? b.qty-a.qty : a.pn.localeCompare(b.pn));
-    return rows;
+    const hotPns = HOT.map(h=>h.pn);
+    const hot = rows.filter(p=>hotPns.includes(p.pn)).sort((a,b)=>hotPns.indexOf(a.pn)-hotPns.indexOf(b.pn));
+    const rest = rows.filter(p=>!hotPns.includes(p.pn));
+    return hot.concat(rest);
   }
 
   function render(){
