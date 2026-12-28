@@ -1524,7 +1524,7 @@ function esc(s){
     const btn=$admin('loginSubmit'),msg=$admin('loginMsg');btn.disabled=true;btn.textContent='验证中…';msg.hidden=true;
     adminToken=token;
     try{
-      await gh('/repos/'+ADMIN_REPO+'/contents/index.html?ref='+ADMIN_BRANCH);
+      await gh('/repos/'+ADMIN_REPO);
       storeToken(token,$admin('rememberToken').checked);$admin('adminToken').value='';closeDialog('loginDialog');updateAdminUI();toast('官网管理模式已开启');
     }catch(err){adminToken='';msg.hidden=false;msg.className='stock-form-msg error';msg.textContent=err.message;}
     finally{btn.disabled=false;btn.textContent='验证并登录';}
