@@ -363,6 +363,117 @@ footer{background:linear-gradient(180deg,#0b3f57 0%,#14536c 52%,#1b6483 100%)}
 .pd .price{color:#b45309;font-weight:700;white-space:nowrap}
 .pd .src{color:#5c6a7a;font-size:12px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pd .muted{color:#9aa7b4;font-weight:400}
+
+/* ===== Sky 主视觉库存查询（沿用昨日定稿云层、白鸟与品牌渐变） ===== */
+#view-products{background:linear-gradient(180deg,#eef8fc 0%,#f9fcfe 30%,#f4f9fc 100%)}
+#view-products .page-hero{min-height:350px;padding:58px 0 82px;background:url("cloud-hero.jpg") center 48%/cover no-repeat #0d4159!important;overflow:hidden}
+#view-products .page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(7,36,51,.92) 0%,rgba(9,50,69,.8) 33%,rgba(12,68,91,.43) 61%,rgba(24,103,131,.08) 100%);z-index:1}
+#view-products .page-hero::after{content:"";position:absolute;width:560px;height:560px;right:-130px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,209,.38),transparent 68%);z-index:2;pointer-events:none}
+#view-products .page-hero h1{font-size:clamp(36px,4.5vw,58px);font-weight:900;letter-spacing:.02em;line-height:1.14}
+#view-products .page-hero p{max-width:720px;margin-top:18px;color:#edf8fc;font-size:16px;line-height:1.9}
+.stock-eyebrow{font-family:var(--num);font-size:11px;letter-spacing:.18em;color:#ffe0d8;margin-bottom:16px;font-weight:700}
+.stock-hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.stock-hero-tags span{padding:6px 13px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.09);backdrop-filter:blur(8px);border-radius:999px;color:#fff;font-size:12px}
+.stock-sec{padding:0 0 70px}
+#view-products .stock-bar{position:relative;z-index:5;margin-top:-38px;margin-bottom:24px;border:1px solid rgba(255,255,255,.6);border-radius:18px;background:rgba(255,255,255,.36);box-shadow:0 20px 52px rgba(11,63,87,.13);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#view-products .sb-item{background:rgba(255,255,255,.9);padding:23px 18px}
+#view-products .sb-item b{color:#155e80;font-family:var(--num);font-size:26px}
+#view-products .sb-item span{color:#6d8797}
+.stock-search-panel{position:relative;z-index:4;background:linear-gradient(120deg,rgba(255,255,255,.97),rgba(244,251,255,.95));border:1px solid #d5eaf4;border-radius:18px;padding:22px;box-shadow:0 14px 40px rgba(20,93,122,.08);margin-bottom:20px}
+.stock-search{display:grid;grid-template-columns:1fr auto;gap:12px}
+.stock-search-box{display:flex;align-items:center;gap:12px;border:1px solid #c9dfe9;border-radius:12px;padding:0 16px;background:#fff;transition:.2s}
+.stock-search-box:focus-within{border-color:#2b95cb;box-shadow:0 0 0 4px rgba(43,149,203,.11)}
+.stock-search-box svg{width:22px;height:22px;stroke:#2b95cb;fill:none;stroke-width:1.8;stroke-linecap:round;flex-shrink:0}
+.stock-search-box input{width:100%;border:0!important;outline:0!important;box-shadow:none!important;padding:16px 0!important;font-size:16px!important;color:#183e53;background:transparent!important}
+.stock-search-btn{padding:0 30px;min-height:56px;border-radius:12px;font-size:15px;white-space:nowrap;box-shadow:0 8px 20px rgba(30,127,169,.2)}
+.stock-hot-search{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px;color:#8299a7;font-size:12px}
+.stock-hot-search button{border:0;background:transparent;color:#267c9f;padding:2px 4px;cursor:pointer;font-size:12px}
+.stock-hot-search button:hover{color:#d08380;text-decoration:underline}
+.stock-tools{background:transparent;border:0;padding:6px 0 4px;margin-bottom:20px;gap:10px 18px}
+.stock-tools .tools-label{font-size:12px;color:#7a919f;letter-spacing:.08em;white-space:nowrap}
+#view-products .chip{border:1px solid #d6e7ef;background:rgba(255,255,255,.85);color:#557383;border-radius:999px;padding:7px 13px;font-size:12px}
+#view-products .chip.on{background:linear-gradient(135deg,#2ea0cc,#1e7fa9);color:#fff;box-shadow:0 4px 12px rgba(30,127,169,.17)}
+.stock-result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 12px}
+.stock-result-head>div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.stock-result-head b{font-size:17px;color:#184e67}
+.stock-result-head span{font-size:12.5px;color:#7893a2}
+.stock-copy{border:1px solid #d6e7ef;background:#fff;color:#267c9f;border-radius:9px;padding:7px 13px;cursor:pointer;font-size:12px;white-space:nowrap}
+.stock-copy:hover{border-color:#2b95cb;background:#f0f9fd}
+#view-products .tbl-wrap{border:1px solid #d8eaf3;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(22,91,120,.06);background:#fff}
+#view-products table.pd{min-width:1100px;table-layout:auto}
+#view-products table.pd th{background:linear-gradient(90deg,#edf8fc,#f7f4f8);color:#3c6477;padding:14px 13px;font-size:12px;letter-spacing:.06em}
+#view-products table.pd td{padding:15px 13px;border-bottom:1px solid #edf4f7;font-size:13px;vertical-align:middle}
+#view-products table.pd td:nth-child(1){width:13%;color:#4b6777}
+#view-products table.pd td:nth-child(2){width:20%}
+#view-products table.pd td:nth-child(3){width:11%;text-align:right;color:#12658b;font-weight:800;font-family:var(--num);font-variant-numeric:tabular-nums}
+#view-products table.pd td:nth-child(4){width:8%;white-space:nowrap}
+#view-products table.pd td:nth-child(5){width:10%}
+#view-products table.pd td:nth-child(6){width:17%}
+#view-products table.pd td:nth-child(7){width:9%}
+#view-products table.pd td:nth-child(8){width:7%;white-space:nowrap}
+#view-products table.pd td:nth-child(9){width:5%;white-space:nowrap}
+#view-products table.pd td.pn{font-size:14px;color:#155d7f;letter-spacing:.015em;overflow-wrap:anywhere}
+#view-products table.pd tbody tr:hover{background:linear-gradient(90deg,#f6fcff,#fdfbfc)}
+#view-products .pd .price{color:#a66b34;white-space:nowrap;font-weight:700}
+#view-products .pd .src{font-size:12px;color:#637d8c;max-width:200px}
+#view-products .row-actions{display:flex;gap:8px}
+#view-products .row-actions a,#view-products .row-actions button{display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:#1e7fa9;font-weight:700;cursor:pointer;font-size:12px;padding:4px 0}
+#view-products .row-actions button{color:#91a7b4}
+#view-products .row-actions button:hover{color:#1e7fa9}
+.stock-cards{display:none}
+#view-products .empty{padding:58px 20px;color:#7693a2;background:#fff;border:1px dashed #d4e6ef;border-radius:14px}
+#view-products .pager{margin-top:22px}
+#view-products .pg{border:1px solid #d6e7ef;background:#fff;border-radius:9px;color:#416679}
+#view-products .pg.on{background:linear-gradient(135deg,#2ea0cc,#1e7fa9);border-color:transparent}
+.stock-bottom-cta{display:flex;justify-content:center;gap:14px;margin-top:36px;flex-wrap:wrap}
+.stock-bottom-cta .btn{border-radius:10px;padding:13px 24px}
+.stock-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:1000;opacity:0;pointer-events:none;background:#104b66;color:#fff;padding:11px 20px;border-radius:999px;box-shadow:0 12px 35px rgba(8,54,72,.26);font-size:13px;transition:.25s}
+.stock-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1080px){
+  #view-products .page-hero{min-height:320px;padding:50px 0 78px}
+  .stock-search-btn{padding:0 22px}
+}
+@media (max-width:760px){
+  #view-products .page-hero{min-height:350px;padding:46px 0 76px;background-position:60% center!important}
+  #view-products .page-hero h1{font-size:38px}
+  #view-products .page-hero p{font-size:14px;line-height:1.85}
+  .stock-eyebrow{font-size:9px;letter-spacing:.14em}
+  #view-products .stock-bar{margin-top:-30px;border-radius:15px}
+  #view-products .sb-item{padding:18px 10px}
+  #view-products .sb-item b{font-size:21px}
+  #view-products .sb-item span{font-size:11px}
+  .stock-search-panel{padding:14px;border-radius:15px}
+  .stock-search{grid-template-columns:1fr;gap:10px}
+  .stock-search-box{border-radius:11px}
+  .stock-search-box input{font-size:14px!important;padding:14px 0!important}
+  .stock-search-btn{width:100%;min-height:48px}
+  .stock-hot-search{font-size:11px;gap:6px}
+  #view-products .tbl-wrap{display:none}
+  .stock-cards{display:grid;gap:14px}
+  .stock-card{position:relative;background:#fff;border:1px solid #dcebf3;border-radius:15px;padding:18px;box-shadow:0 7px 22px rgba(21,91,120,.055);overflow:hidden}
+  .stock-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#2b95cb,#eaa9b2)}
+  .stock-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+  .stock-card-brand{font-size:12px;color:#327c9c;background:#eef8fc;border-radius:999px;padding:5px 9px;line-height:1.3}
+  .stock-card-qty{font-family:var(--num);font-size:19px;color:#12658b;font-weight:800;white-space:nowrap}
+  .stock-card-qty small{font-size:11px;font-weight:400;color:#8ca1ad;margin-left:4px}
+  .stock-card-model{font-family:var(--num);font-size:18px;line-height:1.45;font-weight:800;color:#174e68;overflow-wrap:anywhere;margin-bottom:13px}
+  .stock-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;border-top:1px dashed #e4eef3;padding-top:13px}
+  .stock-card-field small{display:block;font-size:10px;color:#95a8b3;margin-bottom:4px}
+  .stock-card-field span{display:block;color:#486778;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+  .stock-card-field.wide{grid-column:1/-1}
+  .stock-card-field .card-price{color:#a66b34;font-weight:700}
+  .stock-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #edf4f7;color:#8ba0ad;font-size:11px}
+  .stock-card-actions{display:flex;gap:12px}
+  .stock-card-actions a,.stock-card-actions button{border:0;background:transparent;padding:0;color:#1e7fa9;font-size:12px;font-weight:700;cursor:pointer}
+  .stock-result-head{align-items:flex-start}
+  .stock-result-head b{font-size:16px}
+  .stock-result-head>div{display:block}
+  .stock-result-head span{display:block;margin-top:5px}
+  #view-products .pager{align-items:center}
+  #view-products .pg-info{font-size:12px}
+  .stock-bottom-cta .btn{width:100%}
+}
+
 </style>
 </head>
 <body>
@@ -640,15 +751,19 @@ footer{background:linear-gradient(180deg,#0b3f57 0%,#14536c 52%,#1b6483 100%)}
 
 <!-- ================= 视图：产品中心 ================= -->
 <section class="view" id="view-products">
-  <div class="page-hero">
+  <div class="page-hero stock-hero">
     <div class="bg"></div>
     <div class="wrap">
       <div class="crumb"><a href="#home">首页</a> / <b>产品中心</b></div>
-      <h1>库存现货查询</h1>
-      <p>下表为盈捷通当前在库库存，型号、品牌、封装、批号、数量、价格与来源按库存表同步，深圳／香港两地可出货；未列出的料号同样可以询价。</p>
+      <div class="stock-hero-copy">
+        <div class="stock-eyebrow">YINGJET INVENTORY · REAL STOCK SEARCH</div>
+        <h1>库存现货查询</h1>
+        <p>输入型号，即刻匹配盈捷通在库物料。型号、品牌、数量、批次、价格与来源清晰呈现，深圳／香港两地可出货。</p>
+        <div class="stock-hero-tags"><span>云端查询</span><span>手机可用</span><span>支持 BOM 询价</span></div>
+      </div>
     </div>
   </div>
-  <div class="sec">
+  <div class="sec stock-sec">
     <div class="wrap">
       <div class="stock-bar">
         <div class="sb-item"><b id="sbModels">0</b><span>在库型号</span></div>
@@ -656,25 +771,44 @@ footer{background:linear-gradient(180deg,#0b3f57 0%,#14536c 52%,#1b6483 100%)}
         <div class="sb-item"><b id="sbBrands">0</b><span>覆盖品牌</span></div>
         <div class="sb-item"><b>深圳／香港</b><span>出货地点</span></div>
       </div>
-      <div class="tools">
-        <input type="search" id="q" placeholder="输入型号 / 品牌 / 封装 / 批号 / 价格 / 来源，例如 STM32、TI、26+">
+
+      <div class="stock-search-panel">
+        <form class="stock-search" id="stockSearch">
+          <label class="stock-search-box" for="q">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+            <input type="search" id="q" autocomplete="off" placeholder="输入型号 / 品牌 / 封装 / 批号 / 价格 / 来源" aria-label="搜索库存">
+          </label>
+          <button class="btn btn-red stock-search-btn" type="submit">查询库存</button>
+        </form>
+        <div class="stock-hot-search"><span>快速搜索</span><button type="button" data-search="STM32">STM32</button><button type="button" data-search="TI">TI</button><button type="button" data-search="MURATA">村田</button><button type="button" data-search="HCPL">光耦 HCPL</button></div>
+      </div>
+
+      <div class="tools stock-tools">
+        <div class="tools-label">品牌筛选</div>
         <div class="chips" id="brands"></div>
         <div class="chips" id="sorts">
           <button class="chip on" data-s="qty">数量由多到少</button>
           <button class="chip" data-s="pn">型号 A-Z</button>
         </div>
       </div>
+
+      <div class="stock-result-head">
+        <div><b>库存搜索结果</b><span id="resultSummary">正在加载库存…</span></div>
+        <button class="stock-copy" id="copyResults" type="button" title="复制当前页搜索结果">复制本页</button>
+      </div>
+
       <div class="tbl-wrap">
         <table class="pd">
           <thead>
-            <tr><th style="width:21%">型号</th><th style="width:10%">厂商</th><th style="width:12%">封装</th><th style="width:8%">批号</th><th style="width:11%;text-align:right">数量</th><th style="width:11%">价格</th><th style="width:12%">来源</th><th style="width:8%">交货地</th><th style="width:7%">操作</th></tr>
+            <tr><th>品牌</th><th>型号</th><th>数量</th><th>批次</th><th>价格</th><th>来源</th><th>封装</th><th>交货地</th><th>操作</th></tr>
           </thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
+      <div class="stock-cards" id="stockCards"></div>
       <div class="pager" id="pager"></div>
-      <p class="tbl-note">※ 库存、价格与来源随出货和渠道更新，成交数量、批号及含税价请以业务正式报价/合同确认为准；空白价格表示需询价。BOM 中未列出的型号可直接提交询价。</p>
-      <div style="text-align:center;margin-top:34px"><a class="btn btn-red" href="#contact">整张 BOM 交给我们报价</a></div>
+      <p class="tbl-note">※ 同型号、批次、价格、来源一致的记录合并数量；不同批次或来源分别展示。空白价格表示需询价，成交数量、批次及含税价以业务正式报价/合同确认为准。</p>
+      <div class="stock-bottom-cta"><a class="btn btn-red" href="#contact">未找到型号？提交 BOM 询价</a><a class="btn btn-line" href="tel:17688538348">电话 / 微信咨询</a></div>
     </div>
   </div>
 </section>
@@ -936,16 +1070,16 @@ const ICON = `<svg viewBox="0 0 64 64" fill="none"><rect x="14" y="14" width="36
     </div>`).join('');
 })();
 
-/* ===== 产品中心：库存筛选 + 分页 ===== */
-function esc(s){
-  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+/* ===== 产品中心：Sky 库存搜索 + 响应式六要素 ===== */
 function fmtQty(n){
   if(n>=100000000) return (n/100000000).toFixed(2)+' 亿';
   if(n>=10000) return (n/10000).toFixed(n>=100000?0:1)+' 万';
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 function fmtFull(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 
 (function(){
   const bar = document.getElementById('sbModels');
@@ -960,7 +1094,10 @@ function fmtFull(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   const topB = Object.keys(brandCount).sort((a,b)=>brandCount[b]-brandCount[a]).slice(0,14);
   const brandBox = document.getElementById('brands'), sortBox = document.getElementById('sorts');
   const tb = document.getElementById('tbody'), pager = document.getElementById('pager');
-  let curBrand='全部', kw='', sortKey='qty', page=1;
+  const cards = document.getElementById('stockCards');
+  const summary = document.getElementById('resultSummary');
+  const query = document.getElementById('q');
+  let curBrand='全部', kw='', sortKey='qty', page=1, currentPart=[];
   const PER = 24;
 
   brandBox.innerHTML = ['全部',...topB].map((b,i)=>`<button class="chip ${i===0?'on':''}" data-b="${esc(b)}">${esc(b)}${b==='全部'?'':` ${brandCount[b]}`}</button>`).join('');
@@ -973,32 +1110,78 @@ function fmtFull(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
       return okB && okQ;
     });
     rows.sort((a,b)=> sortKey==='qty' ? b.qty-a.qty : a.pn.localeCompare(b.pn));
-    const hotPns = HOT.map(h=>h.pn);
-    const hot = rows.filter(p=>hotPns.includes(p.pn)).sort((a,b)=>hotPns.indexOf(a.pn)-hotPns.indexOf(b.pn));
-    const rest = rows.filter(p=>!hotPns.includes(p.pn));
-    return hot.concat(rest);
+    if(!q) {
+      const hotPns = HOT.map(h=>h.pn);
+      const hot = rows.filter(p=>hotPns.includes(p.pn)).sort((a,b)=>hotPns.indexOf(a.pn)-hotPns.indexOf(b.pn));
+      const rest = rows.filter(p=>!hotPns.includes(p.pn));
+      return hot.concat(rest);
+    }
+    return rows;
+  }
+
+  function priceHtml(p){ return p.pr ? esc(p.pr) : '<span class="muted">询价</span>'; }
+  function copyLine(p){ return [p.b||'—',p.pn,p.qty,p.bt||'—',p.pr||'询价',p.src||'—'].join(' | '); }
+  function toast(msg){
+    let t = document.querySelector('.stock-toast');
+    if(!t){ t=document.createElement('div');t.className='stock-toast';document.body.appendChild(t); }
+    t.textContent=msg;t.classList.add('on');
+    clearTimeout(window.stockToastTimer);window.stockToastTimer=setTimeout(()=>t.classList.remove('on'),1800);
+  }
+  function copyText(text, success){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(()=>toast(success)).catch(()=>fallback());
+    } else fallback();
+    function fallback(){
+      const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');toast(success);}catch(e){toast('复制失败，请手动复制');}
+      ta.remove();
+    }
+  }
+  function rowHtml(p){
+    return `<tr>
+      <td>${esc(p.b||'—')}</td>
+      <td class="pn">${esc(p.pn)}</td>
+      <td>${fmtFull(p.qty)}</td>
+      <td>${esc(p.bt||'—')}</td>
+      <td class="price">${priceHtml(p)}</td>
+      <td class="src" title="${esc(p.src||'')}">${esc(p.src||'—')}</td>
+      <td>${esc(p.pk||'—')}</td>
+      <td>${esc(p.loc||'深圳／香港')}</td>
+      <td><div class="row-actions"><a href="#contact">询价</a><button type="button" data-copy="${esc(p.pn)}">复制</button></div></td>
+    </tr>`;
+  }
+  function cardHtml(p){
+    return `<article class="stock-card">
+      <div class="stock-card-top"><span class="stock-card-brand">${esc(p.b||'—')}</span><span class="stock-card-qty">${fmtFull(p.qty)}<small>只</small></span></div>
+      <div class="stock-card-model">${esc(p.pn)}</div>
+      <div class="stock-card-grid">
+        <div class="stock-card-field"><small>批次</small><span>${esc(p.bt||'—')}</span></div>
+        <div class="stock-card-field"><small>封装</small><span>${esc(p.pk||'—')}</span></div>
+        <div class="stock-card-field"><small>价格</small><span class="card-price">${p.pr ? esc(p.pr) : '询价'}</span></div>
+        <div class="stock-card-field"><small>交货地</small><span>${esc(p.loc||'深圳／香港')}</span></div>
+        <div class="stock-card-field wide"><small>来源</small><span>${esc(p.src||'—')}</span></div>
+      </div>
+      <div class="stock-card-bottom"><span>品牌 / 型号 / 数量 / 批次 / 价格 / 来源</span><div class="stock-card-actions"><button type="button" data-copy="${esc(p.pn)}">复制</button><a href="#contact">询价 →</a></div></div>
+    </article>`;
   }
 
   function render(){
     const rows = list();
     if(!rows.length){
-      tb.innerHTML = `<tr><td colspan="9"><div class="empty">库存里没有匹配的型号，直接把料号发给我们报价即可。</div></td></tr>`;
-      pager.innerHTML = ''; return;
+      const empty=`<div class="empty">库存里没有匹配的型号，换个关键词试试，或直接把料号发给我们询价。</div>`;
+      tb.innerHTML = `<tr><td colspan="9">${empty}</td></tr>`;
+      cards.innerHTML = empty;
+      summary.textContent='未找到匹配结果';
+      pager.innerHTML = ''; currentPart=[]; return;
     }
     const pages = Math.ceil(rows.length/PER);
     if(page>pages) page=pages;
     const part = rows.slice((page-1)*PER, page*PER);
-    tb.innerHTML = part.map(p=>`<tr>
-      <td class="pn">${esc(p.pn)}</td>
-      <td>${esc(p.b)}</td>
-      <td>${esc(p.pk||'—')}</td>
-      <td>${esc(p.bt||'—')}</td>
-      <td style="text-align:right;font-variant-numeric:tabular-nums">${fmtFull(p.qty)}</td>
-      <td class="price">${p.pr ? esc(p.pr) : '<span class="muted">询价</span>'}</td>
-      <td class="src" title="${esc(p.src||'')}">${esc(p.src||'—')}</td>
-      <td>${esc(p.loc||'深圳／香港')}</td>
-      <td><a href="#contact" style="color:var(--red);font-weight:700">询价</a></td>
-    </tr>`).join('');
+    currentPart = part;
+    tb.innerHTML = part.map(rowHtml).join('');
+    cards.innerHTML = part.map(cardHtml).join('');
+    const qLabel = kw.trim() ? `“${kw.trim()}”` : '全部库存';
+    summary.textContent=`${qLabel} · 匹配 ${rows.length.toLocaleString()} 条，当前第 ${page}/${pages} 页`;
 
     let btn = '';
     const win = [];
@@ -1011,7 +1194,7 @@ function fmtFull(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
       btn += `<button class="pg ${i===page?'on':''}" data-p="${i}">${i}</button>`;
       last = i;
     });
-    pager.innerHTML = `<div class="pg-info">共 <b>${rows.length.toLocaleString()}</b> 条库存 · 第 ${page}/${pages} 页</div>
+    pager.innerHTML = `<div class="pg-info">共 <b>${rows.length.toLocaleString()}</b> 条库存 · 每页 ${PER} 条</div>
       <div class="pg-btns"><button class="pg" data-p="${page-1}" ${page===1?'disabled':''}>上一页</button>${btn}<button class="pg" data-p="${page+1}" ${page===pages?'disabled':''}>下一页</button></div>`;
   }
 
@@ -1028,9 +1211,20 @@ function fmtFull(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   pager.addEventListener('click',e=>{
     const b=e.target.closest('button.pg'); if(!b||b.disabled)return;
     const p=+b.dataset.p; if(!p)return; page=p; render();
-    document.getElementById('view-products').scrollIntoView({behavior:'smooth',block:'start'});
+    document.querySelector('.stock-result-head').scrollIntoView({behavior:'smooth',block:'start'});
   });
-  document.getElementById('q').addEventListener('input',e=>{kw=e.target.value; page=1; render();});
+  query.addEventListener('input',e=>{kw=e.target.value; page=1; render();});
+  document.getElementById('stockSearch').addEventListener('submit',e=>{e.preventDefault();kw=query.value;page=1;render();});
+  document.querySelectorAll('.stock-hot-search button').forEach(b=>b.addEventListener('click',()=>{query.value=b.dataset.search;kw=query.value;page=1;render();}));
+  function resultClick(e){
+    const b=e.target.closest('[data-copy]');if(!b)return;
+    const p=currentPart.find(x=>x.pn===b.dataset.copy);if(p)copyText(copyLine(p),'已复制：'+p.pn);
+  }
+  tb.addEventListener('click',resultClick);cards.addEventListener('click',resultClick);
+  document.getElementById('copyResults').addEventListener('click',()=>{
+    if(!currentPart.length){toast('没有可复制的结果');return;}
+    copyText('品牌 | 型号 | 数量 | 批次 | 价格 | 来源\n'+currentPart.map(copyLine).join('\n'),'已复制本页 '+currentPart.length+' 条库存');
+  });
   render();
 })();
 
