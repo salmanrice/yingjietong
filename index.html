@@ -1424,9 +1424,12 @@ function esc(s){
     adminSaving=true;document.body.classList.add('stock-saving');
     $admin('adminState').textContent='正在保存到官网云端，请勿关闭页面…';
     try{
-      const meta=await gh('/repos/'+ADMIN_REPO+'/contents/index.html?ref='+ADMIN_BRANCH+'&_='+Date.now());
-      if(!meta.content)throw new Error('官网文件过大，GitHub 未返回内容，已停止保存');
-      const remoteHtml=decodeB64(meta.content);
+      const tree=await gh('/repos/'+ADMIN_REPO+'/git/trees/'+ADMIN_BRANCH+'?recursive=1&_='+Date.now());
+      const meta=(tree.tree||[]).find(x=>x.path==='index.html'&&x.type==='blob');
+      if(!meta||!meta.sha)throw new Error('未找到官网库存文件版本号，已停止保存');
+      const rawResp=await fetch('https://raw.githubusercontent.com/'+ADMIN_REPO+'/'+ADMIN_BRANCH+'/index.html?_='+Date.now(),{cache:'no-store',credentials:'omit'});
+      if(!rawResp.ok)throw new Error('官网库存读取失败 '+rawResp.status);
+      const remoteHtml=await rawResp.text();
       const remoteStock=parseRemoteStock(remoteHtml);
       if(JSON.stringify(remoteStock)!==cloudBaseline)throw new Error('其他设备已更新官网库存。为避免覆盖新数据，请刷新页面后再操作');
       const injected=injectRemoteStock(remoteHtml,next);
