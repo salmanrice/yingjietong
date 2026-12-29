@@ -516,6 +516,8 @@ body.stock-saving .stock-delete,body.stock-saving #adminAdd{opacity:.45;pointer-
   .stock-card-actions{gap:10px;flex-wrap:wrap}
 }
 
+mark{background:#ffe08a;color:#123;border-radius:2px;padding:0 2px;font-weight:700}
+
 </style>
 </head>
 <body>
@@ -1165,6 +1167,15 @@ function fmtFull(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function esc(s){
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+function highlight(text, q){
+  let s = esc(text);
+  if(!q) return s;
+  q.trim().split(/\s+/).filter(Boolean).forEach(t=>{
+    const te = t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    s = s.replace(new RegExp('('+te+')','gi'), '<mark>$1</mark>');
+  });
+  return s;
+}
 
 (function(){
   const bar = document.getElementById('sbModels');
@@ -1189,19 +1200,43 @@ function esc(s){
 
   function list(){
     const q = kw.trim().toLowerCase();
-    let rows = STOCK.filter(p=>{
-      const okB = curBrand==='全部' || p.b===curBrand;
-      const okQ = !q || (p.pn+' '+p.b+' '+p.pk+' '+p.bt+' '+p.pr+' '+p.src+' '+p.loc).toLowerCase().includes(q);
-      return okB && okQ;
-    });
-    rows.sort((a,b)=> sortKey==='qty' ? b.qty-a.qty : a.pn.localeCompare(b.pn));
-    if(!q) {
+    if(!q){
+      let rows = STOCK.filter(p=>curBrand==='全部' || p.b===curBrand);
+      rows.sort((a,b)=> sortKey==='qty' ? b.qty-a.qty : a.pn.localeCompare(b.pn));
       const hotPns = HOT.map(h=>h.pn);
       const hot = rows.filter(p=>hotPns.includes(p.pn)).sort((a,b)=>hotPns.indexOf(a.pn)-hotPns.indexOf(b.pn));
       const rest = rows.filter(p=>!hotPns.includes(p.pn));
       return hot.concat(rest);
     }
-    return rows;
+    // 六要素多关键词打分搜索（移植自本地「盈捷通库存查询」）：型号精确/前缀/包含 > 其他字段
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const ntokens = tokens.map(t=>normModel(t));
+    const scored = [];
+    for(const p of STOCK){
+      if(curBrand!=='全部' && p.b!==curBrand) continue;
+      const modelN = normModel(p.pn);
+      const blob = (p.pn+' '+p.b+' '+p.pk+' '+p.bt+' '+p.pr+' '+p.src+' '+p.loc).toUpperCase();
+      const blobN = normModel(blob);
+      let ok = true, score = 0;
+      for(let i=0;i<tokens.length;i++){
+        const t = tokens[i], tn = ntokens[i];
+        let s = 0;
+        if(tn && modelN.includes(tn)){
+          s = modelN===tn ? 100 : (modelN.startsWith(tn) ? 80 : 60);
+        } else if(blob.includes(t.toUpperCase())){
+          s = 30;
+        } else if(tn && blobN.includes(tn)){
+          s = 25;
+        } else { ok = false; break; }
+        if(s > score) score = s;
+      }
+      if(ok) scored.push({p, score});
+    }
+    scored.sort((a,b)=>{
+      if(a.score!==b.score) return b.score-a.score;
+      return sortKey==='pn' ? a.p.pn.localeCompare(b.p.pn) : (b.p.qty-a.p.qty);
+    });
+    return scored.map(x=>x.p);
   }
 
   function priceHtml(p){ return p.pr ? esc(p.pr) : '<span class="muted">询价</span>'; }
@@ -1224,27 +1259,27 @@ function esc(s){
   }
   function rowHtml(p){
     return `<tr>
-      <td>${esc(p.b||'—')}</td>
-      <td class="pn">${esc(p.pn)}</td>
+      <td>${highlight(p.b||'—',kw)}</td>
+      <td class="pn">${highlight(p.pn,kw)}</td>
       <td>${fmtFull(p.qty)}</td>
-      <td>${esc(p.bt||'—')}</td>
+      <td>${highlight(p.bt||'—',kw)}</td>
       <td class="price">${priceHtml(p)}</td>
-      <td class="src" title="${esc(p.src||'')}">${esc(p.src||'—')}</td>
-      <td>${esc(p.pk||'—')}</td>
+      <td class="src" title="${esc(p.src||'')}">${highlight(p.src||'—',kw)}</td>
+      <td>${highlight(p.pk||'—',kw)}</td>
       <td>${esc(p.loc||'深圳／香港')}</td>
       <td><div class="row-actions"><a href="#contact">询价</a><button type="button" data-copy="${esc(p.pn)}">复制</button>${adminToken?`<button type="button" class="stock-delete" data-del="${STOCK.indexOf(p)}">删除</button>`:''}</div></td>
     </tr>`;
   }
   function cardHtml(p){
     return `<article class="stock-card">
-      <div class="stock-card-top"><span class="stock-card-brand">${esc(p.b||'—')}</span><span class="stock-card-qty">${fmtFull(p.qty)}<small>只</small></span></div>
-      <div class="stock-card-model">${esc(p.pn)}</div>
+      <div class="stock-card-top"><span class="stock-card-brand">${highlight(p.b||'—',kw)}</span><span class="stock-card-qty">${fmtFull(p.qty)}<small>只</small></span></div>
+      <div class="stock-card-model">${highlight(p.pn,kw)}</div>
       <div class="stock-card-grid">
-        <div class="stock-card-field"><small>批次</small><span>${esc(p.bt||'—')}</span></div>
-        <div class="stock-card-field"><small>封装</small><span>${esc(p.pk||'—')}</span></div>
+        <div class="stock-card-field"><small>批次</small><span>${highlight(p.bt||'—',kw)}</span></div>
+        <div class="stock-card-field"><small>封装</small><span>${highlight(p.pk||'—',kw)}</span></div>
         <div class="stock-card-field"><small>价格</small><span class="card-price">${p.pr ? esc(p.pr) : '询价'}</span></div>
         <div class="stock-card-field"><small>交货地</small><span>${esc(p.loc||'深圳／香港')}</span></div>
-        <div class="stock-card-field wide"><small>来源</small><span>${esc(p.src||'—')}</span></div>
+        <div class="stock-card-field wide"><small>来源</small><span>${highlight(p.src||'—',kw)}</span></div>
       </div>
       <div class="stock-card-bottom"><span>品牌 / 型号 / 数量 / 批次 / 价格 / 来源</span><div class="stock-card-actions"><button type="button" data-copy="${esc(p.pn)}">复制</button><a href="#contact">询价 →</a>${adminToken?`<button type="button" class="stock-delete" data-del="${STOCK.indexOf(p)}">删除</button>`:''}</div></div>
     </article>`;
