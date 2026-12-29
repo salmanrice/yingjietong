@@ -561,6 +561,7 @@ mark{background:#ffe08a;color:#123;border-radius:2px;padding:0 2px;font-weight:7
       <a href="#services">服务方案</a>
       <a href="#about">关于我们</a>
       <a href="#contact">联系我们</a>
+      <a href="erp.html" id="nav-erp" hidden>ERP 管理</a>
     </nav>
     <div class="nav-cta">
       <div class="nav-tel"><small>询价热线</small><b>0755-8853 8348</b></div>
@@ -574,6 +575,7 @@ mark{background:#ffe08a;color:#123;border-radius:2px;padding:0 2px;font-weight:7
     <a href="#services">服务方案</a>
     <a href="#about">关于我们</a>
     <a href="#contact">联系我们</a>
+    <a href="erp.html" id="mnav-erp" hidden>ERP 管理</a>
   </div>
 </header>
 
@@ -1378,6 +1380,8 @@ function highlight(text, q){
     $admin('adminAdd').hidden=!adminToken;
     $admin('adminLogin').hidden=!!adminToken;
     $admin('adminLogout').hidden=!adminToken;
+    $admin('nav-erp').hidden=!adminToken;
+    $admin('mnav-erp').hidden=!adminToken;
     $admin('adminState').textContent=adminToken?'管理模式已开启 · 快速保存 · 新增/删除自动保留历史版本':'官网库存管理 · 登录后可新增或删除，普通访客仅可查询';
     render();
     if(adminToken)warmCloudCache();
