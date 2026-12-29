@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>盈捷通 ERP · 库存管理</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0f4c66; --navy2:#12566f; --brand:#1e7fa9; --red-d:#17668a;
+  --ink:#111820; --gray:#5c6a7a; --gray-l:#8b98a8;
+  --line:#dfeaf2; --bg:#f4f9fd; --white:#fff;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --num:"Barlow","Noto Sans SC",system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--num)}
+
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .logo{font-weight:900;font-size:18px;letter-spacing:.02em}
+.topbar .logo small{font-weight:400;opacity:.75;font-size:12px;margin-left:8px}
+.topbar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:var(--sans);transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--red-d);border-color:var(--red-d);color:#fff}
+.btn.danger{color:#c0392b;border-color:#f3c6c0}
+.btn.danger:hover{background:#fdf0ee;border-color:#e3a39a}
+.btn.ghost{background:transparent;color:#d7e6ef;border-color:rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.12);color:#fff;border-color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{padding:4px 9px;font-size:13px;border-radius:6px}
+
+.wrap{width:min(1200px,94vw);margin:0 auto;padding:20px 0}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:9px 18px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--gray);border:1px solid transparent}
+.tab.on{background:var(--navy);color:#fff;font-weight:700}
+.tab .cnt{font-family:var(--num);font-size:12px;opacity:.7;margin-left:5px}
+
+.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(15,76,102,.06);overflow:hidden}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+.toolbar input[type=text],.toolbar input[type=search]{flex:1;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14px;font-family:var(--sans);outline:none}
+.toolbar input:focus{border-color:var(--brand)}
+.hint{color:var(--gray-l);font-size:13px;padding:0 16px 14px}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:var(--bg);color:var(--gray);font-weight:700;font-size:12.5px;white-space:nowrap}
+td.pn{font-family:var(--num);color:var(--navy);font-weight:600}
+td.num{font-family:var(--num);text-align:right;font-variant-numeric:tabular-nums}
+td.muted{color:var(--gray-l)}
+tr:hover td{background:#f7fbfd}
+.empty{padding:40px;text-align:center;color:var(--gray-l);font-size:14px}
+
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:12px 16px;font-size:13px;color:var(--gray);flex-wrap:wrap}
+
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* 登录面板 */
+.login-box{max-width:440px;margin:8vh auto;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 12px 40px rgba(15,76,102,.08)}
+.login-box h2{font-size:20px;margin-bottom:6px}
+.login-box p{color:var(--gray);font-size:13px;margin-bottom:18px;line-height:1.7}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;color:var(--gray);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14px;font-family:var(--sans);outline:none;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand)}
+.field textarea{resize:vertical;min-height:64px}
+.form-msg{font-size:13px;color:#c0392b;margin-bottom:10px;display:none}
+.form-msg.on{display:block}
+.form-msg.ok{color:#1e8f5a}
+.check{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gray);margin:6px 0 14px}
+.check input{width:auto}
+
+/* dialog */
+dialog{border:none;border-radius:14px;padding:0;max-width:520px;width:92vw;box-shadow:0 20px 60px rgba(15,76,102,.25)}
+dialog::backdrop{background:rgba(15,45,60,.45)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dlg-head h3{font-size:16px}
+.dlg-head .x{cursor:pointer;color:var(--gray);font-size:20px;line-height:1;border:none;background:none;font-family:var(--sans)}
+.dlg-body{padding:18px 20px}
+.dlg-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* 出库自动补全 */
+.suggest{position:relative}
+.suggest .list{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:8px;max-height:260px;overflow:auto;z-index:30;box-shadow:0 10px 30px rgba(15,76,102,.12);display:none}
+.suggest .list.on{display:block}
+.suggest .it{padding:8px 12px;cursor:pointer;font-size:13px;border-bottom:1px solid #f0f5f9;display:flex;justify-content:space-between;gap:10px}
+.suggest .it:hover,.suggest .it.sel{background:#eef6fb}
+.suggest .it .q{color:var(--gray-l);font-family:var(--num);white-space:nowrap}
+
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(15,76,102,.3)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.badge{display:inline-block;background:#eef6fb;color:var(--brand);border-radius:5px;padding:1px 7px;font-size:12px;font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">盈捷通 ERP<small>库存 · 客户 · 出库</small></div>
+  <div class="sp"></div>
+  <span id="topState" style="font-size:13px;opacity:.85">未登录</span>
+  <a class="btn ghost sm" href="https://yingjet.com/">← 返回官网</a>
+  <button class="btn ghost sm" id="logoutBtn" hidden>退出</button>
+</div>
+
+<div class="wrap">
+  <!-- 登录 -->
+  <div class="login-box" id="loginBox">
+    <h2>登录管理后台</h2>
+    <p>请输入官网管理密钥（与官网「管理模式」同一个密钥，仅存于本机浏览器，不会写入代码）。</p>
+    <form id="loginForm">
+      <div class="field"><label>管理密钥（GitHub fine-grained token）</label><input type="password" id="loginToken" placeholder="ghp_…" autocomplete="off"></div>
+      <div class="check"><input type="checkbox" id="rememberToken" checked><label for="rememberToken">记住本机（下次免登录）</label></div>
+      <div class="form-msg" id="loginMsg"></div>
+      <button class="btn primary" type="submit" id="loginBtn" style="width:100%">验证并登录</button>
+    </form>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="app" hidden>
+    <div class="tabs">
+      <div class="tab on" data-tab="stock">库存<span class="cnt" id="cntStock"></span></div>
+      <div class="tab" data-tab="customer">客户<span class="cnt" id="cntCustomer"></span></div>
+      <div class="tab" data-tab="outbound">出库记录<span class="cnt" id="cntOut"></span></div>
+    </div>
+
+    <!-- 库存 -->
+    <section id="tab-stock">
+      <div class="panel">
+        <div class="toolbar">
+          <input type="search" id="skw" placeholder="搜型号 / 品牌 / 封装，例如 STM32、TI、LQFP">
+          <button class="btn primary" id="addStockBtn">＋ 入库</button>
+          <button class="btn" id="outStockBtn">出库</button>
+        </div>
+        <div class="hint" id="stockHint">共 <b id="stockTotal">0</b> 条 · 总量 <b id="stockQty">0</b> 只（ERP 库存独立运行，暂不联动官网产品中心）</div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th style="width:24%">型号</th><th>品牌</th><th>封装</th><th style="text-align:right">数量</th><th style="text-align:right">单价</th><th>备注</th><th style="width:130px">操作</th></tr></thead>
+            <tbody id="stockBody"></tbody>
+          </table>
+        </div>
+        <div class="pager" id="stockPager"></div>
+      </div>
+    </section>
+
+    <!-- 客户 -->
+    <section id="tab-customer" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <input type="search" id="ckw" placeholder="搜公司 / 联系人 / 电话">
+          <button class="btn primary" id="addCustBtn">＋ 添加客户</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>公司</th><th>联系人</th><th>电话</th><th>备注</th><th style="width:70px">操作</th></tr></thead>
+            <tbody id="custBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 出库记录 -->
+    <section id="tab-outbound" hidden>
+      <div class="panel">
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th style="width:150px">时间</th><th>客户</th><th>型号</th><th style="text-align:right">数量</th><th>备注</th></tr></thead>
+            <tbody id="outBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- 入库 dialog -->
+<dialog id="addDlg">
+  <div class="dlg-head"><h3>入库（新增 / 累加）</h3><button class="x" data-close="addDlg">×</button></div>
+  <form id="addForm">
+    <div class="dlg-body">
+      <div class="field"><label>型号 *</label><input type="text" id="aModel" placeholder="例如 STM32F103C8T6"></div>
+      <div class="grid2">
+        <div class="field"><label>品牌</label><input type="text" id="aBrand" placeholder="自动补，可改"></div>
+        <div class="field"><label>封装</label><input type="text" id="aPkg" placeholder="例如 LQFP48"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>数量 *</label><input type="number" id="aQty" value="1000" min="0"></div>
+        <div class="field"><label>单价</label><input type="text" id="aPr" placeholder="可空"></div>
+      </div>
+      <div class="field"><label>备注</label><input type="text" id="aNote" placeholder="批号 / 来源等，可空"></div>
+      <div class="check"><input type="checkbox" id="aMerge" checked><label for="aMerge">同型号+品牌+封装自动累加数量</label></div>
+      <div class="form-msg" id="addMsg"></div>
+    </div>
+    <div class="dlg-foot"><button class="btn" type="button" data-close="addDlg">取消</button><button class="btn primary" type="submit" id="addSubmit">保存入库</button></div>
+  </form>
+</dialog>
+
+<!-- 出库 dialog -->
+<dialog id="outDlg">
+  <div class="dlg-head"><h3>出库</h3><button class="x" data-close="outDlg">×</button></div>
+  <form id="outForm">
+    <div class="dlg-body">
+      <div class="field suggest"><label>型号 *</label><input type="text" id="oModel" placeholder="输入型号选择" autocomplete="off"><div class="list" id="oSuggest"></div></div>
+      <div class="grid2">
+        <div class="field"><label>数量 *</label><input type="number" id="oQty" min="1" value="1"></div>
+        <div class="field"><label>客户</label><input type="text" id="oCustomer" list="custList" placeholder="可选"></div>
+      </div>
+      <datalist id="custList"></datalist>
+      <div class="field"><label>备注</label><input type="text" id="oNote" placeholder="可空"></div>
+      <div class="form-msg" id="outMsg"></div>
+    </div>
+    <div class="dlg-foot"><button class="btn" type="button" data-close="outDlg">取消</button><button class="btn primary" type="submit" id="outSubmit">确认出库</button></div>
+  </form>
+</dialog>
+
+<!-- 添加客户 dialog -->
+<dialog id="custDlg">
+  <div class="dlg-head"><h3>添加客户</h3><button class="x" data-close="custDlg">×</button></div>
+  <form id="custForm">
+    <div class="dlg-body">
+      <div class="field"><label>公司名称 *</label><input type="text" id="cCompany" placeholder="例如 深圳市XX科技有限公司"></div>
+      <div class="grid2">
+        <div class="field"><label>联系人</label><input type="text" id="cContact"></div>
+        <div class="field"><label>电话</label><input type="text" id="cPhone"></div>
+      </div>
+      <div class="field"><label>备注</label><input type="text" id="cNote" placeholder="可空"></div>
+      <div class="form-msg" id="custMsg"></div>
+    </div>
+    <div class="dlg-foot"><button class="btn" type="button" data-close="custDlg">取消</button><button class="btn primary" type="submit" id="custSubmit">保存客户</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+const REPO='salmanrice/yingjietong', BRANCH='gh-pages', FILE='erp.json';
+let token='', data={stock:[],customers:[],outbound:[]}, sha='', saving=false, tab='stock';
+let skw='', spage=1, ckw='';
+const PER=30;
+
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function normModel(v){return String(v||'').toUpperCase().replace(/[\s\u200b]+/g,'');}
+let toastTimer;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),2000);}
+function openDlg(id){const d=$(id);if(d.showModal)d.showModal();else d.setAttribute('open','');}
+function closeDlg(id){const d=$(id);if(d.close)d.close();else d.removeAttribute('open');}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeDlg(b.dataset.close)));
+
+function getToken(){try{return localStorage.getItem('yjtGhToken')||sessionStorage.getItem('yjtGhToken')||'';}catch(e){return '';}}
+function storeToken(t,remember){try{sessionStorage.setItem('yjtGhToken',t);if(remember)localStorage.setItem('yjtGhToken',t);else localStorage.removeItem('yjtGhToken');}catch(e){}}
+function clearToken(){token='';try{sessionStorage.removeItem('yjtGhToken');localStorage.removeItem('yjtGhToken');}catch(e){}location.reload();}
+
+async function gh(path,options={}){
+  const r=await fetch('https://api.github.com'+path,{
+    ...options,credentials:'omit',cache:'no-store',
+    headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json',...(options.headers||{})}
+  });
+  const text=await r.text();
+  let d={};try{d=text?JSON.parse(text):{};}catch(e){d={message:text};}
+  if(!r.ok){
+    const err=new Error(d.message||('GitHub 请求失败 '+r.status));
+    err.status=r.status;
+    if(r.status===401)err.message='管理密钥无效或已过期，请重新登录';
+    if(r.status===403)err.message='GitHub 拒绝操作：请确认仓库 Contents 权限为 Read and write';
+    if(r.status===409)err.message='数据刚被其他设备更新，请刷新页面后再操作';
+    throw err;
+  }
+  return d;
+}
+function encodeB64(s){const bytes=new TextEncoder().encode(s);let bin='';for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(bin);}
+function decodeB64(s){const bin=atob(String(s||'').replace(/\n/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes);}
+
+async function loadData(){
+  try{
+    const d=await gh('/repos/'+REPO+'/contents/'+FILE+'?ref='+BRANCH+'&_='+Date.now());
+    sha=d.sha; data=JSON.parse(decodeB64(d.content));
+    if(!Array.isArray(data.stock))data.stock=[];if(!Array.isArray(data.customers))data.customers=[];if(!Array.isArray(data.outbound))data.outbound=[];
+  }catch(e){
+    if(e.status===404){data={stock:[],customers:[],outbound:[]};sha='';}
+    else throw e;
+  }
+}
+async function saveData(action){
+  if(saving)return false;
+  saving=true;
+  const body={message:'ERP：'+action,content:encodeB64(JSON.stringify(data)),branch:BRANCH};
+  if(sha)body.sha=sha;
+  try{
+    const r=await gh('/repos/'+REPO+'/contents/'+FILE,{method:'PUT',body:JSON.stringify(body)});
+    sha=r.content&&r.content.sha||'';
+    return true;
+  }finally{saving=false;}
+}
+
+async function bootstrap(){
+  token=getToken();
+  if(!token){$('loginBox').hidden=false;$('app').hidden=true;$('topState').textContent='未登录';return;}
+  try{
+    await gh('/repos/'+REPO);
+    await enterApp();
+  }catch(e){
+    clearTokenShow();
+    $('loginMsg').textContent=e.message;$('loginMsg').classList.add('on');
+  }
+}
+function clearTokenShow(){token='';try{sessionStorage.removeItem('yjtGhToken');localStorage.removeItem('yjtGhToken');}catch(e){}}
+async function enterApp(){
+  $('loginBox').hidden=true;$('app').hidden=false;$('logoutBtn').hidden=false;
+  $('topState').textContent='已登录 · 云端保存';
+  await loadData();
+  render();
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const t=$('loginToken').value.trim();if(!t)return;
+  const btn=$('loginBtn'),msg=$('loginMsg');btn.disabled=true;btn.textContent='验证中…';msg.classList.remove('on');
+  token=t;
+  try{
+    await gh('/repos/'+REPO);
+    storeToken(t,$('rememberToken').checked);$('loginToken').value='';
+    await enterApp();
+  }catch(err){token='';msg.textContent=err.message;msg.classList.add('on');}
+  finally{btn.disabled=false;btn.textContent='验证并登录';}
+});
+$('logoutBtn').addEventListener('click',()=>{if(confirm('退出 ERP？'))clearToken();});
+
+document.querySelectorAll('.tab').forEach(el=>el.addEventListener('click',()=>{
+  tab=el.dataset.tab;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===el));
+  ['stock','customer','outbound'].forEach(n=>$('tab-'+n).hidden=(n!==tab));
+}));
+
+/* ===== 库存 ===== */
+function filteredStock(){
+  const q=skw.trim().toLowerCase();
+  if(!q)return data.stock;
+  return data.stock.filter(p=>(p.pn+' '+p.b+' '+p.pk+' '+p.note).toLowerCase().includes(q));
+}
+function renderStock(){
+  const rows=filteredStock();
+  $('stockTotal').textContent=fmt(data.stock.length);
+  $('stockQty').textContent=fmt(data.stock.reduce((n,p)=>n+(+p.qty||0),0));
+  $('cntStock').textContent='('+data.stock.length+')';
+  const pages=Math.max(1,Math.ceil(rows.length/PER));
+  if(spage>pages)spage=pages;
+  const part=rows.slice((spage-1)*PER,spage*PER);
+  const tb=$('stockBody');
+  if(!part.length){tb.innerHTML='<tr><td colspan="7"><div class="empty">暂无匹配库存</div></td></tr>';}
+  else tb.innerHTML=part.map(p=>`<tr>
+    <td class="pn">${esc(p.pn)}</td>
+    <td>${esc(p.b||'—')}</td>
+    <td>${esc(p.pk||'—')}</td>
+    <td class="num">${fmt(p.qty)}</td>
+    <td class="num">${p.pr?esc(p.pr):'<span class="muted">—</span>'}</td>
+    <td class="muted">${esc(p.note||'—')}</td>
+    <td><div class="actions"><button class="btn sm" data-out="${esc(p.nk||normModel(p.pn))}">出库</button><button class="btn sm danger" data-del="${esc(p.nk||normModel(p.pn))}">删除</button></div></td>
+  </tr>`).join('');
+  $('stockPager').innerHTML=pages>1?`<span>共 ${fmt(rows.length)} 条 · 第 ${spage}/${pages} 页</span><button class="btn sm" id="pgPrev" ${spage<=1?'disabled':''}>上一页</button><button class="btn sm" id="pgNext" ${spage>=pages?'disabled':''}>下一页</button>`:`<span>共 ${fmt(rows.length)} 条</span>`;
+  const pv=$('pgPrev'),nx=$('pgNext');
+  if(pv)pv.onclick=()=>{spage--;renderStock();};
+  if(nx)nx.onclick=()=>{spage++;renderStock();};
+}
+function findByNk(nk){return data.stock.find(p=>(p.nk||normModel(p.pn))===nk);}
+
+$('skw').addEventListener('input',()=>{skw=$('skw').value;spage=1;renderStock();});
+$('addStockBtn').addEventListener('click',()=>{resetAddForm();openDlg('addDlg');setTimeout(()=>$('aModel').focus(),50);});
+$('outStockBtn').addEventListener('click',()=>{resetOutForm();openDlg('outDlg');setTimeout(()=>$('oModel').focus(),50);});
+
+function resetAddForm(){$('addForm').reset();$('aQty').value=1000;$('aMerge').checked=true;$('aBrand').dataset.auto='1';$('aPkg').dataset.auto='1';$('addMsg').classList.remove('on');$('addMsg').textContent='';}
+$('aModel').addEventListener('input',()=>{
+  const nk=normModel($('aModel').value);
+  const hit=data.stock.find(p=>(p.nk||normModel(p.pn))===nk);
+  if(hit){
+    if($('aBrand').dataset.auto!=='0')$('aBrand').value=hit.b||'';
+    if($('aPkg').dataset.auto!=='0')$('aPkg').value=hit.pk||'';
+    if($('aPr').value==='')$('aPr').value=hit.pr||'';
+  }
+});
+['aBrand','aPkg'].forEach(id=>$(id).addEventListener('input',()=>$(id).dataset.auto='0'));
+
+$('addForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(saving)return;
+  const model=$('aModel').value.trim();
+  if(!model){alert('请填写型号');return;}
+  const qty=Math.max(0,parseInt($('aQty').value,10)||0);
+  const nk=normModel(model),b=$('aBrand').value.trim(),pk=$('aPkg').value.trim();
+  const rec={nk,pn:model,b,pk,qty,pr:$('aPr').value.trim(),note:$('aNote').value.trim()};
+  let action='入库 '+model+' '+qty+' 只';
+  const idx=data.stock.findIndex(p=>(p.nk||normModel(p.pn))===nk&&(p.b||'')===b&&(p.pk||'')===pk);
+  if(idx>=0&&$('aMerge').checked){data.stock[idx]={...data.stock[idx],qty:(+data.stock[idx].qty||0)+qty,note:rec.note||data.stock[idx].note};action='累加 '+model+' +'+qty+' 只';}
+  else data.stock.unshift(rec);
+  const btn=$('addSubmit');btn.disabled=true;btn.textContent='云端保存中…';
+  try{await saveData(action);closeDlg('addDlg');render();toast(action+'，已保存');}
+  catch(err){alert(err.message);}
+  finally{btn.disabled=false;btn.textContent='保存入库';}
+});
+
+function resetOutForm(){$('outForm').reset();$('oQty').value=1;$('oSuggest').classList.remove('on');$('outMsg').classList.remove('on');refreshCustList();}
+function refreshCustList(){$('custList').innerHTML=data.customers.map(c=>`<option value="${esc(c.company)}"></option>`).join('');}
+let oSelNk='';
+$('oModel').addEventListener('input',()=>{
+  oSelNk='';
+  const q=$('oModel').value.trim();
+  const box=$('oSuggest');
+  if(!q){box.classList.remove('on');box.innerHTML='';return;}
+  const nk=normModel(q);
+  const exact=data.stock.filter(p=>(p.nk||normModel(p.pn))===nk);
+  const contains=data.stock.filter(p=>(p.nk||normModel(p.pn))!==nk&&normModel(p.pn).includes(nk)).slice(0,15);
+  const list=exact.concat(contains).slice(0,15);
+  if(!list.length){box.classList.remove('on');box.innerHTML='';return;}
+  box.innerHTML=list.map(p=>`<div class="it" data-nk="${esc(p.nk||normModel(p.pn))}"><span><b>${esc(p.pn)}</b> · ${esc(p.b||'')}</span><span class="q">${fmt(p.qty)} 只</span></div>`).join('');
+  box.classList.add('on');
+  box.querySelectorAll('.it').forEach(it=>it.addEventListener('mousedown',e=>{
+    e.preventDefault();
+    const nk=it.dataset.nk;const p=data.stock.find(x=>(x.nk||normModel(x.pn))===nk);
+    if(p){$('oModel').value=p.pn;oSelNk=p.nk||normModel(p.pn);}
+    box.classList.remove('on');
+  }));
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.suggest'))$('oSuggest').classList.remove('on');});
+
+$('outForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(saving)return;
+  const nk=oSelNk||normModel($('oModel').value);
+  const p=data.stock.find(x=>(x.nk||normModel(x.pn))===nk);
+  const msg=$('outMsg');
+  if(!p){msg.textContent='未找到该型号，请从下拉列表选择';msg.classList.add('on');return;}
+  const qty=Math.max(1,parseInt($('oQty').value,10)||0);
+  if(qty>(+p.qty||0)){msg.textContent='出库数量超过库存（当前 '+fmt(p.qty)+' 只）';msg.classList.add('on');return;}
+  const customer=$('oCustomer').value.trim(),note=$('oNote').value.trim();
+  p.qty=(+p.qty||0)-qty;
+  data.outbound.unshift({id:Date.now(),time:Date.now(),customer,pn:p.pn,qty,note});
+  const btn=$('outSubmit');btn.disabled=true;btn.textContent='云端保存中…';
+  try{await saveData('出库 '+p.pn+' -'+qty+' 只');closeDlg('outDlg');render();toast('出库成功，剩余 '+fmt(p.qty)+' 只');}
+  catch(err){p.qty=(+p.qty||0)+qty;data.outbound.shift();alert(err.message);}
+  finally{btn.disabled=false;btn.textContent='确认出库';}
+});
+
+function bindStockActions(){
+  document.querySelectorAll('#stockBody [data-out]').forEach(b=>b.onclick=()=>{
+    const p=findByNk(b.dataset.out);if(!p)return;
+    resetOutForm();$('oModel').value=p.pn;oSelNk=p.nk||normModel(p.pn);openDlg('outDlg');
+  });
+  document.querySelectorAll('#stockBody [data-del]').forEach(b=>b.onclick=async()=>{
+    const p=findByNk(b.dataset.del);if(!p||saving)return;
+    if(!confirm('确定删除这条库存？\n\n型号：'+p.pn+'\n品牌：'+(p.b||'—')+'\n数量：'+fmt(p.qty)+'\n\n删除后保存到云端，GitHub 历史版本可恢复。'))return;
+    data.stock=data.stock.filter(x=>(x.nk||normModel(x.pn))!==(p.nk||normModel(p.pn)));
+    try{await saveData('删除 '+p.pn);render();toast('已删除 '+p.pn);}
+    catch(err){alert(err.message);}
+  });
+}
+
+/* ===== 客户 ===== */
+function renderCustomers(){
+  const q=ckw.trim().toLowerCase();
+  let rows=data.customers;
+  if(q)rows=rows.filter(c=>(c.company+' '+c.contact+' '+c.phone).toLowerCase().includes(q));
+  $('cntCustomer').textContent='('+data.customers.length+')';
+  const tb=$('custBody');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="5"><div class="empty">暂无客户</div></td></tr>';}
+  else tb.innerHTML=rows.map(c=>`<tr>
+    <td class="pn">${esc(c.company)}</td>
+    <td>${esc(c.contact||'—')}</td>
+    <td>${esc(c.phone||'—')}</td>
+    <td class="muted">${esc(c.note||'—')}</td>
+    <td><button class="btn sm danger" data-cust="${c.id}">删除</button></td>
+  </tr>`).join('');
+  document.querySelectorAll('#custBody [data-cust]').forEach(b=>b.onclick=async()=>{
+    const c=data.customers.find(x=>String(x.id)===b.dataset.cust);if(!c||saving)return;
+    if(!confirm('确定删除客户「'+c.company+'」？'))return;
+    data.customers=data.customers.filter(x=>x.id!==c.id);
+    try{await saveData('删除客户 '+c.company);render();toast('已删除 '+c.company);}
+    catch(err){alert(err.message);}
+  });
+}
+$('ckw').addEventListener('input',()=>{ckw=$('ckw').value;renderCustomers();});
+$('addCustBtn').addEventListener('click',()=>{$('custForm').reset();$('custMsg').classList.remove('on');openDlg('custDlg');setTimeout(()=>$('cCompany').focus(),50);});
+$('custForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(saving)return;
+  const company=$('cCompany').value.trim();
+  if(!company){alert('请填写公司名称');return;}
+  const c={id:Date.now(),company,contact:$('cContact').value.trim(),phone:$('cPhone').value.trim(),note:$('cNote').value.trim()};
+  data.customers.unshift(c);
+  const btn=$('custSubmit');btn.disabled=true;btn.textContent='云端保存中…';
+  try{await saveData('添加客户 '+company);closeDlg('custDlg');render();toast('客户已添加');}
+  catch(err){data.customers.shift();alert(err.message);}
+  finally{btn.disabled=false;btn.textContent='保存客户';}
+});
+
+/* ===== 出库记录 ===== */
+function renderOutbound(){
+  $('cntOut').textContent='('+data.outbound.length+')';
+  const tb=$('outBody');
+  if(!data.outbound.length){tb.innerHTML='<tr><td colspan="5"><div class="empty">暂无出库记录</div></td></tr>';}
+  else tb.innerHTML=data.outbound.slice(0,200).map(o=>`<tr>
+    <td class="muted">${new Date(o.time).toLocaleString('zh-CN',{hour12:false})}</td>
+    <td>${esc(o.customer||'—')}</td>
+    <td class="pn">${esc(o.pn)}</td>
+    <td class="num">-${fmt(o.qty)}</td>
+    <td class="muted">${esc(o.note||'—')}</td>
+  </tr>`).join('');
+}
+
+function render(){
+  renderStock();
+  bindStockActions();
+  renderCustomers();
+  renderOutbound();
+}
+
+bootstrap();
+})();
+</script>
+</body>
+</html>
